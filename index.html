@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidiane Sow · Apps, sites and games you can try</title>
+<meta name="description" content="Portfolio of Tidiane Sow, developer and AI integrator in Toulouse. Every project opens live: games, client websites, apps.">
+<meta property="og:title" content="Tidiane Sow · Apps, sites and games you can try">
+<meta property="og:description" content="Every card opens the real thing: a game you can play, a site you can click through, an app you can poke at.">
+<meta property="og:image" content="media/duel.jpg">
+<meta name="theme-color" content="#0d0b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a5b'/%3E%3Cstop offset='.5' stop-color='%23e368a8'/%3E%3Cstop offset='1' stop-color='%239b5cf0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='7' y='3' width='18' height='26' rx='3' transform='rotate(12 16 16)' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=DM+Mono:wght@400;500&display=swap">
+<link rel="preload" as="image" href="media/duel.jpg">
+<style>
+:root{
+  --ink:#0d0b14; --ink-2:#15111f; --line:rgba(245,233,226,.10); --line-2:rgba(245,233,226,.18);
+  --glass:rgba(28,22,40,.55); --glass-2:rgba(40,30,56,.62);
+  --lin:#F5E9E2; --mute:#b4a5ae; --dim:#8a7c87;
+  --amber:#ff8a5b; --rose:#e368a8; --prune:#9b5cf0; --indigo:#6f7fb8; --gold:#f2d08a;
+  --ramp:linear-gradient(100deg,#ff8a5b,#e368a8 46%,#9b5cf0);
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --mono:"DM Mono",ui-monospace,monospace;
+  --r:18px; --r-s:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--lin);font:400 17px/1.5 var(--display);font-optical-sizing:auto;overflow-x:hidden}
+img,video,iframe{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+::selection{background:var(--rose);color:var(--ink)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:6px}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.grad{background:var(--ramp);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- backdrop: the projects themselves, blurred ---------- */
+.backdrop{position:fixed;inset:-10vmax;z-index:-2;display:grid;grid-template-columns:repeat(4,1fr);gap:2vmax;filter:blur(38px) saturate(1.25);opacity:.38;animation:drift 70s linear infinite alternate}
+.backdrop img{width:100%;height:100%;object-fit:cover;border-radius:3vmax}
+.veil{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(60vw 50vh at 85% 0%,rgba(155,92,240,.28),transparent 70%),
+  radial-gradient(50vw 45vh at 0% 30%,rgba(255,138,91,.18),transparent 70%),
+  linear-gradient(180deg,rgba(13,11,20,.55),rgba(13,11,20,.86) 45%,var(--ink) 85%)}
+@keyframes drift{to{transform:translate3d(-4vmax,-6vmax,0) rotate(-2deg)}}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px clamp(16px,4vw,48px);background:rgba(13,11,20,.6);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:750;font-size:19px;letter-spacing:-.02em;font-stretch:88%}
+.brand i{width:16px;height:22px;border-radius:4px;background:var(--ramp);transform:rotate(12deg);box-shadow:0 0 18px rgba(227,104,168,.5)}
+.bar nav{display:flex;gap:4px;margin-left:8px}
+.bar nav a{text-decoration:none;color:var(--mute);padding:7px 12px;border-radius:99px;font-size:15px;transition:color .2s,background .2s}
+.bar nav a:hover{color:var(--lin);background:rgba(245,233,226,.06)}
+.lang{margin-left:auto;display:flex;border:1px solid var(--line-2);border-radius:99px;padding:3px}
+.lang button{background:none;border:0;border-radius:99px;padding:5px 11px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--lin);color:var(--ink)}
+
+/* ---------- shared glass + pills ---------- */
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(245,233,226,.06)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;border:1px solid var(--line-2);background:rgba(245,233,226,.04);text-decoration:none;font-weight:550;font-size:15.5px;transition:transform .2s,border-color .2s,background .2s;white-space:nowrap}
+.pill:hover{transform:translateY(-2px);border-color:rgba(245,233,226,.35);background:rgba(245,233,226,.08)}
+.pill.hot{background:var(--ramp);border-color:transparent;color:#1a0f1c;box-shadow:0 8px 30px -8px rgba(227,104,168,.7)}
+.pill.hot:hover{box-shadow:0 12px 36px -8px rgba(227,104,168,.9)}
+.pill svg{width:16px;height:16px}
+
+/* ---------- hero ---------- */
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(40px,8vh,96px) 0 clamp(40px,7vh,80px)}
+.hero .kicker{display:inline-flex;align-items:center;gap:10px;color:var(--mute);margin-bottom:22px}
+.hero .kicker b{width:8px;height:8px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 4px rgba(227,104,168,.18);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(227,104,168,0)}}
+h1{font-size:clamp(52px,8.4vw,118px);line-height:.9;letter-spacing:-.045em;font-weight:780;font-stretch:84%;margin:0 0 26px}
+h1 span{display:block}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:36em;margin:0 0 30px}
+.lede strong{color:var(--lin);font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+
+.pinned{padding:14px;display:flex;flex-direction:column;gap:14px;transform:rotate(1.2deg);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.pinned:hover{transform:rotate(0) translateY(-4px)}
+.pinned .top{display:flex;justify-content:space-between;align-items:center;color:var(--mute);padding:2px 4px}
+.pinned .top .tag{color:var(--gold)}
+.pinned figure{margin:0;border-radius:var(--r-s);overflow:hidden;aspect-ratio:16/9;position:relative;cursor:pointer}
+.pinned figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pinned figure:hover img{transform:scale(1.04)}
+.pinned figure .play{position:absolute;inset:auto 12px 12px auto}
+.pinned h3{margin:0 4px;font-size:26px;letter-spacing:-.03em;font-stretch:88%;line-height:1}
+.pinned p{margin:0 4px;color:var(--mute);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:var(--r-s);overflow:hidden}
+.stats div{background:rgba(13,11,20,.55);padding:12px 12px 10px}
+.stats b{display:block;font-size:26px;font-weight:750;letter-spacing:-.03em;line-height:1}
+.stats span{color:var(--dim);font-size:11.5px}
+
+/* ---------- section heads ---------- */
+section{scroll-margin-top:80px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin:0 0 26px}
+.head .mono{color:var(--rose);display:block;margin-bottom:10px}
+h2{font-size:clamp(40px,5.4vw,72px);line-height:.92;letter-spacing:-.04em;font-weight:760;font-stretch:86%;margin:0}
+.head p{color:var(--mute);max-width:30em;margin:12px 0 0}
+
+/* filter chips, the deck's colour identity */
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:99px}
+.chips button{border:0;background:none;border-radius:99px;padding:8px 14px;font-size:14.5px;color:var(--mute);display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.chips button i{width:9px;height:12px;border-radius:2px;transform:rotate(10deg)}
+.chips button[aria-pressed=true]{background:var(--lin);color:var(--ink)}
+.chips button:not([aria-pressed=true]):hover{color:var(--lin);background:rgba(245,233,226,.06)}
+
+/* ---------- the hand ---------- */
+.hand{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1400px;padding-bottom:20px}
+.card{--c:var(--rose);position:relative;display:flex;flex-direction:column;padding:10px;border-radius:20px;background:linear-gradient(160deg,var(--glass-2),rgba(20,15,30,.75));border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;cursor:pointer;outline:none}
+.card[hidden]{display:none}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(150deg,var(--c),transparent 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;pointer-events:none}
+.card.featured::before{background:linear-gradient(150deg,var(--gold),var(--rose) 40%,transparent 70%);opacity:.9}
+.card:hover,.card:focus-visible{border-color:var(--line-2);box-shadow:0 30px 60px -28px rgba(0,0,0,.9)}
+.card .sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(245,233,226,.10),transparent 45%);opacity:0;transition:opacity .3s}
+.card:hover .sheen{opacity:1}
+.card .art{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#000}
+.card .art img,.card .art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.card:hover .art img{transform:scale(1.05)}
+.card .art video{opacity:0}
+.card.vid-on .art video{opacity:1}
+.cost{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:7px;padding:5px 10px 5px 8px;border-radius:99px;background:rgba(13,11,20,.72);backdrop-filter:blur(8px);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.cost i{width:8px;height:11px;border-radius:2px;background:var(--c);transform:rotate(10deg)}
+.badge{position:absolute;top:10px;right:10px;padding:5px 10px;border-radius:99px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--lin);color:var(--ink)}
+.badge.client{background:var(--gold)}
+.card .body{display:flex;flex-direction:column;gap:8px;padding:14px 8px 6px;flex:1}
+.card .typeline{color:var(--dim);font-family:var(--mono);font-size:11.5px;letter-spacing:.04em}
+.card h3{margin:0;font-size:28px;line-height:1;letter-spacing:-.035em;font-weight:740;font-stretch:88%}
+.card p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.45}
+.card .acts{display:flex;gap:8px;margin-top:auto;padding-top:12px}
+.card .acts span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;font-size:13.5px;font-weight:550;border:1px solid var(--line-2)}
+.card .acts span.go{background:var(--lin);color:var(--ink);border-color:transparent}
+.card.featured{grid-column:span 2;grid-row:span 2}
+.card.featured .art{aspect-ratio:auto;flex:1;min-height:300px}
+.card.featured h3{font-size:clamp(36px,4vw,54px)}
+.card.featured p{font-size:17px;max-width:34em}
+.card.featured .body{flex:none}
+.card .more{display:none}
+.card.featured .more{display:block;font-size:15px;color:var(--dim)}
+
+/* ---------- bench / about ---------- */
+.bench{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:clamp(70px,12vh,140px)}
+.bench .glass{padding:clamp(22px,3vw,36px)}
+.bench h2{margin-bottom:18px}
+.bench p{color:var(--mute);margin:0 0 14px;max-width:38em}
+.bench p strong{color:var(--lin);font-weight:600}
+.skills{display:flex;flex-direction:column;gap:14px}
+.skills div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.skills div:last-child{border:0;padding-bottom:0}
+.skills b{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--rose);font-weight:500;padding-top:3px}
+.skills span{color:var(--mute);font-size:15px}
+.contact{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:clamp(24px,3vw,40px)}
+.contact h2{font-size:clamp(34px,4.2vw,58px)}
+footer{padding:50px 0 60px;color:var(--dim);font-size:13.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* ---------- the play window ---------- */
+dialog.play{width:min(1360px,96vw);height:min(860px,92vh);max-width:none;max-height:none;padding:0;border:1px solid var(--line-2);border-radius:22px;background:rgba(17,13,26,.92);color:var(--lin);overflow:hidden;box-shadow:0 40px 120px -20px rgba(0,0,0,.9)}
+dialog.play::backdrop{background:rgba(8,6,12,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+dialog.play[open]{display:grid;grid-template-columns:1fr 330px}
+.stage{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;background:#07060b}
+.tabs{display:flex;gap:4px;padding:10px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:7px 13px;border-radius:99px;font-size:14px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:rgba(245,233,226,.1);color:var(--lin)}
+.tabs .hint{margin-left:auto;align-self:center;color:var(--dim);font-size:11px}
+.screen{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+.screen iframe{width:100%;height:100%;border:0;background:#fff}
+.screen.dark iframe{background:#000}
+.screen .phone{height:min(100%,780px);aspect-ratio:9/19;border-radius:38px;padding:10px;background:#1b1622;border:1px solid var(--line-2);box-shadow:0 30px 80px -30px #000}
+.screen .phone iframe{border-radius:30px}
+.screen video{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;background:#000}
+.screen .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;height:100%;padding:18px;align-items:center}
+.screen .shots img{height:100%;max-height:100%;width:auto;max-width:none;border-radius:12px;scroll-snap-align:center;object-fit:contain}
+.loader{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none;transition:opacity .4s}
+.loader.gone{opacity:0}
+.info{display:flex;flex-direction:column;gap:14px;padding:22px;border-left:1px solid var(--line);overflow:auto}
+.info .x{align-self:flex-end;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);background:none;display:grid;place-items:center;font-size:20px;line-height:1;margin:-6px -6px 0 0}
+.info .x:hover{background:rgba(245,233,226,.08)}
+.info h3{margin:0;font-size:38px;line-height:.95;letter-spacing:-.035em;font-stretch:88%;font-weight:760}
+.info .typeline{color:var(--rose);font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+.info p{margin:0;color:var(--mute);font-size:15.5px}
+.info .note{font-size:13.5px;color:var(--dim);border-left:2px solid var(--rose);padding-left:12px}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font-family:var(--mono);font-size:11.5px;padding:5px 9px;border-radius:8px;background:rgba(245,233,226,.06);border:1px solid var(--line);color:var(--mute)}
+.info .acts{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.info .acts .pill{justify-content:center}
+
+/* ---------- motion ---------- */
+::view-transition-group(play){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.rise{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rise.in{opacity:1;transform:none}
+.hand.waiting .card{opacity:0}
+@media (prefers-reduced-motion:reduce){
+  .backdrop{animation:none}.rise{opacity:1;transform:none;transition:none}.hand.waiting .card{opacity:1}
+  .card,.pinned{transition:none}.hero .kicker b{animation:none}
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width:1020px){
+  .hero{grid-template-columns:1fr}
+  .pinned{transform:none;max-width:560px}
+  .hand{grid-template-columns:repeat(2,1fr)}
+  .bench{grid-template-columns:1fr}
+  dialog.play[open]{grid-template-columns:1fr;grid-template-rows:1fr auto}
+  .info{border-left:0;border-top:1px solid var(--line);max-height:32vh}
+  .info .acts{flex-direction:row;flex-wrap:wrap}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .bar nav{display:none}
+  .hand{grid-template-columns:1fr}
+  .card.featured{grid-column:auto;grid-row:auto}
+  .card.featured .art{aspect-ratio:16/10;min-height:0}
+  .skills div{grid-template-columns:1fr;gap:4px}
+  dialog.play{width:100vw;height:100dvh;border-radius:0;border:0}
+  .stats b{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Tidiane Sow, home"><i></i>Tidiane Sow</a>
+  <nav aria-label="Sections">
+    <a href="#hand" data-t="nav.hand">The hand</a>
+    <a href="#bench" data-t="nav.bench">The bench</a>
+    <a href="#contact" data-t="nav.contact">Contact</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker mono rise"><b></b><span data-t="hero.kicker">Developer &amp; AI integrator · Toulouse</span></div>
+      <h1 class="rise"><span data-t="hero.h1a">Built it.</span><span class="grad" data-t="hero.h1b">Now play it.</span></h1>
+      <p class="lede rise" data-t="hero.lede" data-html>About twenty apps shipped, several <strong>in production with clients</strong>. Every card on this page opens the real thing: a game you can play, a site you can click through, an app you can poke at.</p>
+      <div class="ctas rise">
+        <button class="pill hot" type="button" data-open="duel"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg><span data-t="hero.play">Play Duel the Myst</span></button>
+        <a class="pill" href="#hand" data-t="hero.see">See the whole hand</a>
+        <a class="pill" href="https://github.com/TidianeTone" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>GitHub</a>
+      </div>
+    </div>
+    <aside class="pinned glass rise" aria-label="Featured project">
+      <div class="top mono"><span class="tag" data-t="pin.tag">Pinned · new run</span><span data-t="pin.free">Free · in browser</span></div>
+      <figure data-open="duel" role="button" tabindex="0" aria-label="Play Duel the Myst">
+        <img src="media/duel.jpg" alt="Duel the Myst: a fight on the grid, General against General" width="1280" height="720">
+        <span class="pill hot play"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg><span data-t="pin.cta">Play now</span></span>
+      </figure>
+      <h3>Duel the Myst</h3>
+      <p data-t="pin.line">A tactical card roguelike where your General absorbs its own minions.</p>
+      <div class="stats">
+        <div><b>569</b><span class="mono" data-t="pin.s1">cards</span></div>
+        <div><b>6</b><span class="mono" data-t="pin.s2">classes</span></div>
+        <div><b>EN/FR</b><span class="mono" data-t="pin.s3">languages</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="hand">
+    <div class="head rise">
+      <div>
+        <span class="mono" data-t="hand.kicker">Opening hand</span>
+        <h2 data-t="hand.title">Pick a card.</h2>
+        <p data-t="hand.lede">Each card plays the project live in a window on this page. Games load in a few seconds; client data stays private, so those come as videos.</p>
+      </div>
+      <div class="chips glass" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true" data-t="f.all">All</button>
+        <button type="button" data-filter="game" aria-pressed="false"><i style="background:var(--amber)"></i><span data-t="f.game">Games</span></button>
+        <button type="button" data-filter="web" aria-pressed="false"><i style="background:var(--rose)"></i><span data-t="f.web">Websites</span></button>
+        <button type="button" data-filter="app" aria-pressed="false"><i style="background:var(--prune)"></i><span data-t="f.app">Apps</span></button>
+        <button type="button" data-filter="toy" aria-pressed="false"><i style="background:var(--indigo)"></i><span data-t="f.toy">Creative tools</span></button>
+      </div>
+    </div>
+    <div class="hand waiting" id="handGrid"></div>
+  </section>
+
+  <section id="bench" class="bench">
+    <div class="glass rise">
+      <span class="mono" style="color:var(--rose);display:block;margin-bottom:10px" data-t="bench.kicker">The bench</span>
+      <h2 data-t="bench.title">More craftsman than artist.</h2>
+      <p data-t="bench.p1" data-html>Self-taught developer, trained in a work-study web program, now shipping apps <strong>alone, end to end</strong>: the idea, the code, the design, the deploy, the guide for the client.</p>
+      <p data-t="bench.p2" data-html>My edge is <strong>putting AI to work without losing control of it</strong>: pipelines that run on the machine, multi-agent orchestration, LLM APIs with the cost announced before and measured after.</p>
+      <p data-t="bench.p3" data-html>Off the clock I draw, take games apart to learn how they're built, and play fighting games far too seriously.</p>
+    </div>
+    <div class="glass rise skills">
+      <div><b data-t="sk.ai">AI pipelines</b><span>faster-whisper, Demucs, NLLB-200, PyTorch, Ollama, ffmpeg</span></div>
+      <div><b data-t="sk.llm">LLM &amp; agents</b><span>Claude API, DeepSeek, Claude Code multi-agent</span></div>
+      <div><b data-t="sk.vision">Vision</b><span>MediaPipe, OpenCV, live webcam, Stable Diffusion</span></div>
+      <div><b>Backend</b><span>Python, FastAPI, Node.js, Linux VPS, binary formats</span></div>
+      <div><b>Frontend</b><span>vanilla JS, React, three.js, offline PWA, design tokens</span></div>
+      <div><b data-t="sk.games">Games &amp; 3D</b><span>Godot 4, Blender Python, Photoshop, Clip Studio Paint</span></div>
+    </div>
+  </section>
+
+  <section id="contact" class="glass contact rise">
+    <div>
+      <span class="mono" style="color:var(--rose);display:block;margin-bottom:10px" data-t="c.kicker">Your turn</span>
+      <h2 data-t="c.title">Got a project in mind?</h2>
+    </div>
+    <div class="ctas">
+      <a class="pill hot" href="mailto:ytidiane.sow@gmail.com" data-t="c.mail">Write to me</a>
+      <a class="pill" href="https://github.com/TidianeTone" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <footer>
+    <span data-t="foot.a">Tidiane Sow · Toulouse · Available remote</span>
+    <span data-t="foot.b">Demos open the live projects. Duel the Myst reuses Duelyst's art as a fan project.</span>
+  </footer>
+</main>
+
+<dialog class="play" id="play" aria-labelledby="pTitle">
+  <div class="stage">
+    <div class="tabs" role="tablist" id="pTabs"></div>
+    <div class="screen" id="pScreen"></div>
+  </div>
+  <div class="info">
+    <button class="x" type="button" id="pClose" aria-label="Close">&times;</button>
+    <span class="typeline" id="pType"></span>
+    <h3 id="pTitle"></h3>
+    <p id="pBody"></p>
+    <p class="note" id="pNote" hidden></p>
+    <div class="stack" id="pStack"></div>
+    <div class="acts" id="pActs"></div>
+  </div>
+</dialog>
+
+<script>
+/* ---------- the deck ---------- */
+const CAT = {game:'var(--amber)', web:'var(--rose)', app:'var(--prune)', toy:'var(--indigo)'};
+const P = [
+ {id:'duel', cat:'game', featured:true, title:'Duel the Myst', poster:'media/duel.jpg', live:'https://duel-the-myst.vercel.app', dark:true,
+  stack:['Godot 4','GDScript','Python','Web export','Vercel'],
+  en:{type:'Tactical card roguelike', line:'A tactical card roguelike where your General absorbs its own minions.',
+      body:'Runs on a branching map, fights on a grid. The core move, Absorb, lets your General take a minion’s attack and every keyword it has. Each hit costs a charge, and at zero the minion is gone for the rest of the run. 569 cards, six classes, English and French, balanced by a council of bot players running hundreds of runs.',
+      note:'Fan project: the art and card data come from Duelyst. Click inside the game once to give it the keyboard.'},
+  fr:{type:'Roguelike tactique à cartes', line:'Un roguelike tactique à cartes où ton Général absorbe ses propres serviteurs.',
+      body:'Une carte à embranchements, des combats sur grille. Le coup central, Absorber, donne au Général l’attaque d’un serviteur et tous ses mots-clés. Chaque coup reçu coûte une charge, et à zéro le serviteur est perdu pour la run. 569 cartes, six classes, anglais et français, équilibré par un conseil de joueurs robots qui enchaîne des centaines de runs.',
+      note:'Projet de fan : les illustrations et les cartes viennent de Duelyst. Clique une fois dans le jeu pour lui donner le clavier.'}},
+ {id:'toner', cat:'game', title:'TonerTactic', poster:'media/toner.jpg', live:'https://tidianetone.github.io/TonerTactic/', dark:true,
+  stack:['Godot 4','GDScript','Blender Python','Claude Code','GitHub Actions','WebGL'],
+  en:{type:'Voxel tactics roguelike', line:'Turn-based fights on voxel maps, with more than 700 illustrated cards.',
+      body:'A tactical roguelike where every class plays its own deck, on hand-built voxel battlefields. Built by directing AI agents: 3D models produced by Blender scripts, card balance tuned by panels of agent playtesters.',
+      note:'Heavy WebGL build: give it a few seconds to load, desktop recommended.'},
+  fr:{type:'Roguelike tactique en voxel', line:'Des combats au tour par tour sur des cartes en voxel, plus de 700 cartes illustrées.',
+      body:'Un roguelike tactique où chaque classe joue son propre deck, sur des champs de bataille en voxel. Construit en pilotant des agents IA : modèles 3D fabriqués par scripts Blender, équilibrage des cartes par des panels de testeurs-agents.',
+      note:'Version WebGL lourde : laisse-lui quelques secondes, plutôt sur ordinateur.'}},
+ {id:'kingchicken', cat:'web', client:true, title:'King Chicken', poster:'media/kingchicken.jpg', live:'https://king-chicken-site.vercel.app/v2/',
+  stack:['HTML','CSS','JavaScript','Vercel'],
+  en:{type:'Restaurant website · Client', line:'Website for a halal fast-food in Toulouse, with a tacos builder and a cart.',
+      body:'Built on the restaurant’s real menu, read straight from its ordering platform instead of being retyped. Build your tacos, fill the cart, and the order is handed over to the ordering service the restaurant already uses.'},
+  fr:{type:'Site de restaurant · Client', line:'Le site d’un fast-food halal toulousain, avec configurateur de tacos et panier.',
+      body:'Construit sur la vraie carte du restaurant, lue directement sur sa plateforme de commande plutôt que retapée. On compose son tacos, on remplit le panier, et la commande part vers le service que le restaurant utilise déjà.'}},
+ {id:'nailosaurus', cat:'web', title:'Nailosaurus', poster:'media/nailosaurus.jpg', live:'https://tidianetone.github.io/nailosaurus/',
+  stack:['HTML','CSS','JavaScript','Scroll animation','GitHub Pages'],
+  en:{type:'Studio showcase · Proposal', line:'A loud, riso-print showcase for a Toulouse nail-art studio.',
+      body:'The brief: colourful, expressive, sunny, and a few dinosaurs because the owner loves them. Fanzine and screen-print references, a wall of designs up front, then the four nail-art levels with their prices, then booking.'},
+  fr:{type:'Vitrine de salon · Proposition', line:'Une vitrine façon risographie pour une onglerie nail art de Toulouse.',
+      body:'Le brief : coloré, expressif, solaire, et quelques dinosaures parce que la gérante les adore. Des références fanzine et sérigraphie, un mur de créas en ouverture, puis les quatre niveaux de nail art avec leurs prix, puis la réservation.'}},
+ {id:'crible', cat:'app', title:'CV Crible', poster:'media/crible-live.jpg', live:'https://cvcrible.vercel.app', video:'media/crible.mp4', vposter:'media/crible.jpg',
+  stack:['React','Node.js','Claude API','DeepSeek API','Vercel'],
+  en:{type:'Job search app', line:'Pulls job offers from three platforms and ranks them against your CV.',
+      body:'Drop in a CV: it reads it, searches three job boards, scores every offer against your profile and only shows what fits. For any offer it drafts a cover letter and lists what a recruiter will find missing in ten seconds.'},
+  fr:{type:'Appli de recherche d’emploi', line:'Rassemble les offres de trois plateformes et les classe selon ton CV.',
+      body:'On dépose un CV : l’appli le lit, interroge trois sites d’emploi, note chaque offre contre le profil et ne montre que ce qui colle. Pour chaque offre, elle prépare une lettre de motivation et liste ce qu’un recruteur verra manquer en dix secondes.'}},
+ {id:'oilmaker', cat:'toy', title:'OILMAKER', poster:'media/oilmaker.jpg', live:'https://tidianetone.github.io/oildeck/', video:'media/oilmaker.mp4', dark:true,
+  stack:['Electron','WebGL shaders','Web Audio','Browser extension'],
+  en:{type:'Creative tool + extension', line:'Shape living oil wallpapers with a card you throw around, then watch them dance to music.',
+      body:'OILMAKER is a desktop toy where a single card is the controller: fling it to stir the fluid, scroll to turn the hue, flip it for the settings, and export the result as an animated wallpaper in one click. Its sidekick Ferrolizer is a browser extension that makes the oil react to whatever YouTube is playing: kicks shift the hue, the drop swaps the whole palette.',
+      note:'The live tab is Oildeck, the web version: press Play and drop in your own track.'},
+  fr:{type:'Outil créatif + extension', line:'Façonner des fonds d’huile vivants avec une carte qu’on lance, puis les faire danser sur la musique.',
+      body:'OILMAKER est un jouet de bureau où une seule carte sert de manette : on la lance pour agiter le fluide, la molette tourne la teinte, on la retourne pour les réglages, et le résultat part en fond d’écran animé en un clic. Son acolyte Ferrolizer est une extension de navigateur qui fait réagir l’huile à ce que joue YouTube : les kicks décalent la teinte, le drop échange toute la palette.',
+      note:'L’onglet en direct, c’est Oildeck, la version web : appuie sur Jouer et dépose ton propre morceau.'}},
+ {id:'optiscience', cat:'app', title:'Optiscience', poster:'media/optiscience.jpg', live:'https://optiscience-web.vercel.app', phone:true,
+  shots:['media/optiscience.jpg','media/optiscience-2.jpg','media/optiscience-3.jpg'],
+  stack:['Python','FastAPI','pywebview','Playwright','Claude API','DeepSeek API','PWA'],
+  en:{type:'Visual inspiration library', line:'Collects the images you like, sorts them by style and hands you their gradients.',
+      body:'Gather references, Pinterest boards included. Optiscience describes each image, files it by style and pulls out its colours as gradients you can drop straight into Photoshop or Clip Studio Paint. Desktop app, plus a pocket version for the phone that works offline and pairs over local Wi‑Fi.',
+      note:'The live tab is the pocket version, which starts empty: add a photo to see it work. The desktop app is in Screens.'},
+  fr:{type:'Bibliothèque d’inspiration visuelle', line:'Collecte les images qui te plaisent, les range par style et te donne leurs dégradés.',
+      body:'On rassemble ses références, tableaux Pinterest compris. Optiscience décrit chaque image, la classe par style et en extrait les couleurs en dégradés à déposer directement dans Photoshop ou Clip Studio Paint. Une appli de bureau, et une version de poche pour le téléphone qui marche hors ligne et s’appaire en Wi‑Fi local.',
+      note:'L’onglet en direct est la version de poche, vide au départ : ajoute une photo pour la voir marcher. L’appli de bureau est dans Écrans.'}},
+ {id:'gentiane', cat:'app', title:'Gentiane', poster:'media/gentiane-poster.jpg', live:'https://gentiane.vercel.app', video:'media/gentiane.mp4', vposter:'media/gentiane.jpg', phone:true,
+  stack:['PWA','JavaScript','Offline first','Vercel'],
+  en:{type:'Emotion journal · PWA', line:'An offline emotion journal, made to be suggested by therapists.',
+      body:'It started from a therapy workbook exercise that a child had been handed on a blank, colourless sheet. Gentiane turns it into a calm app: name the emotion, grade its intensity, note what you were doing and what you felt in your body. Nothing leaves the phone, and showing it to someone is always a choice.'},
+  fr:{type:'Journal des émotions · PWA', line:'Un journal des émotions hors ligne, pensé pour être proposé par des psys.',
+      body:'Tout part d’un exercice de cahier thérapeutique qu’une enfant avait reçu sur une feuille blanche, sans couleur. Gentiane en fait une appli apaisée : nommer l’émotion, graduer son intensité, noter ce qu’on faisait et ce qu’on ressentait dans le corps. Rien ne quitte le téléphone, et montrer reste toujours un choix.'}},
+];
+
+const T = {
+ en:{'nav.hand':'The hand','nav.bench':'The bench','nav.contact':'Contact',
+  'hero.kicker':'Developer & AI integrator · Toulouse','hero.h1a':'Built it.','hero.h1b':'Now play it.',
+  'hero.lede':'About twenty apps shipped, several <strong>in production with clients</strong>. Every card on this page opens the real thing: a game you can play, a site you can click through, an app you can poke at.',
+  'hero.play':'Play Duel the Myst','hero.see':'See the whole hand',
+  'pin.tag':'Pinned · new run','pin.free':'Free · in browser','pin.cta':'Play now','pin.line':'A tactical card roguelike where your General absorbs its own minions.','pin.s1':'cards','pin.s2':'classes','pin.s3':'languages',
+  'hand.kicker':'Opening hand','hand.title':'Pick a card.','hand.lede':'Each card plays the project live in a window on this page. Games load in a few seconds; client data stays private, so those come as videos.',
+  'f.all':'All','f.game':'Games','f.web':'Websites','f.app':'Apps','f.toy':'Creative tools',
+  'bench.kicker':'The bench','bench.title':'More craftsman than artist.',
+  'bench.p1':'Self-taught developer, trained in a work-study web program, now shipping apps <strong>alone, end to end</strong>: the idea, the code, the design, the deploy, the guide for the client.',
+  'bench.p2':'My edge is <strong>putting AI to work without losing control of it</strong>: pipelines that run on the machine, multi-agent orchestration, LLM APIs with the cost announced before and measured after.',
+  'bench.p3':'Off the clock I draw, take games apart to learn how they’re built, and play fighting games far too seriously.',
+  'sk.ai':'AI pipelines','sk.llm':'LLM & agents','sk.vision':'Vision','sk.games':'Games & 3D',
+  'c.kicker':'Your turn','c.title':'Got a project in mind?','c.mail':'Write to me',
+  'foot.a':'Tidiane Sow · Toulouse · Available remote','foot.b':'Demos open the live projects. Duel the Myst reuses Duelyst’s art as a fan project.',
+  live:'Live',video:'Video',shots:'Screens',open:'Open in a new tab',playLive:'Play live',watch:'Watch',loading:'Dealing the card…',client:'Client',featured:'Featured',hint:'Esc to close'},
+ fr:{'nav.hand':'La main','nav.bench':'L’établi','nav.contact':'Contact',
+  'hero.kicker':'Développeur & intégrateur IA · Toulouse','hero.h1a':'C’est construit.','hero.h1b':'À toi de jouer.',
+  'hero.lede':'Une vingtaine d’applis livrées, dont plusieurs <strong>en production chez des clients</strong>. Chaque carte de cette page ouvre le vrai projet : un jeu auquel jouer, un site à parcourir, une appli à tripoter.',
+  'hero.play':'Jouer à Duel the Myst','hero.see':'Voir toute la main',
+  'pin.tag':'Épinglé · nouvelle run','pin.free':'Gratuit · navigateur','pin.cta':'Jouer','pin.line':'Un roguelike tactique à cartes où ton Général absorbe ses propres serviteurs.','pin.s1':'cartes','pin.s2':'classes','pin.s3':'langues',
+  'hand.kicker':'Main de départ','hand.title':'Tire une carte.','hand.lede':'Chaque carte lance le projet en direct dans une fenêtre, sur cette page. Les jeux chargent en quelques secondes ; les données clients restent privées, donc celles-là sont en vidéo.',
+  'f.all':'Tout','f.game':'Jeux','f.web':'Sites web','f.app':'Applis','f.toy':'Jouets créatifs',
+  'bench.kicker':'L’établi','bench.title':'Plus artisan qu’artiste.',
+  'bench.p1':'Développeur autodidacte, formé en alternance web, je livre aujourd’hui des applis <strong>seul, de bout en bout</strong> : l’idée, le code, le design, la mise en ligne, le guide pour le client.',
+  'bench.p2':'Ma force, c’est de <strong>faire travailler l’IA sans en perdre le contrôle</strong> : des pipelines qui tournent sur la machine, de l’orchestration multi-agents, des API de LLM au coût annoncé avant et mesuré après.',
+  'bench.p3':'Hors du code, je dessine, je démonte des jeux pour comprendre comment ils sont faits, et je prends les jeux de combat beaucoup trop au sérieux.',
+  'sk.ai':'Pipelines IA','sk.llm':'LLM & agents','sk.vision':'Vision','sk.games':'Jeu & 3D',
+  'c.kicker':'À toi','c.title':'Un projet en tête ?','c.mail':'M’écrire',
+  'foot.a':'Tidiane Sow · Toulouse · Disponible en télétravail','foot.b':'Les démos ouvrent les projets en ligne. Duel the Myst reprend les illustrations de Duelyst, en projet de fan.',
+  live:'En direct',video:'Vidéo',shots:'Écrans',open:'Ouvrir dans un onglet',playLive:'Lancer',watch:'Regarder',loading:'On distribue la carte…',client:'Client',featured:'À la une',hint:'Échap pour fermer'}
+};
+let lang = localStorage.getItem('lang') || 'en';
+const t = k => T[lang][k] ?? T.en[k] ?? k;
+
+/* ---------- backdrop mosaic ---------- */
+const bd = document.querySelector('.backdrop');
+[...P, ...P].slice(0, 16).forEach(p => { const i = new Image(); i.src = p.poster; i.alt = ''; i.loading = 'lazy'; bd.append(i); });
+
+/* ---------- render the hand ---------- */
+const grid = document.getElementById('handGrid');
+function renderHand() {
+  grid.innerHTML = '';
+  P.forEach(p => {
+    const L = p[lang];
+    const el = document.createElement('article');
+    el.className = 'card' + (p.featured ? ' featured' : '');
+    el.dataset.cat = p.cat; el.dataset.id = p.id; el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', `${p.title}: ${L.line}`);
+    el.style.setProperty('--c', CAT[p.cat]);
+    const acts = [p.live ? `<span class="go">▶ ${t('playLive')}</span>` : '', p.video ? `<span>${t('watch')}</span>` : ''].join('');
+    el.innerHTML = `<div class="sheen"></div>
+      <div class="art"><img src="${p.poster}" alt="" loading="lazy" decoding="async">
+        ${p.video ? `<video muted loop playsinline preload="none" src="${p.video}"></video>` : ''}
+        <span class="cost"><i></i>${t('f.' + p.cat).replace(/s$/, '')}</span>
+        ${p.featured ? `<span class="badge">${t('featured')}</span>` : p.client ? `<span class="badge client">${t('client')}</span>` : ''}
+      </div>
+      <div class="body"><span class="typeline">${L.type}</span><h3>${p.title}</h3><p>${L.line}</p>${p.featured ? `<p class="more">${L.body}</p>` : ''}<div class="acts">${acts}</div></div>`;
+    grid.append(el);
+  });
+  applyFilter(currentFilter, false);
+}
+
+/* tilt + sheen, like holding a card */
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+grid.addEventListener('pointermove', e => {
+  const c = e.target.closest('.card'); if (!c || !fine) return;
+  const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+  if (!calm) c.style.transform = `rotateY(${(x - .5) * 7}deg) rotateX(${(.5 - y) * 7}deg) translateZ(6px)`;
+});
+grid.addEventListener('pointerover', e => {
+  const c = e.target.closest('.card'); if (!c || !fine) return;
+  const v = c.querySelector('video'); if (v) { v.play().then(() => c.classList.add('vid-on')).catch(() => {}); }
+});
+grid.addEventListener('pointerout', e => {
+  const c = e.target.closest('.card'); if (!c || c.contains(e.relatedTarget)) return;
+  c.style.transform = ''; c.classList.remove('vid-on'); const v = c.querySelector('video'); if (v) v.pause();
+});
+grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openPlay(c.dataset.id, c.querySelector('.art')); });
+grid.addEventListener('keydown', e => { const c = e.target.closest('.card'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openPlay(c.dataset.id, c.querySelector('.art')); } });
+
+/* ---------- deal: the hand fans out from one point into the grid (FLIP) ---------- */
+function deal(cards, fromFan) {
+  if (calm) return;
+  const box = grid.getBoundingClientRect();
+  const firsts = new Map(cards.map(c => [c, c.getBoundingClientRect()]));
+  cards.forEach((c, i) => {
+    const r = c.getBoundingClientRect();
+    let from;
+    if (fromFan) {
+      const n = cards.length, k = i - (n - 1) / 2;
+      const cx = box.left + box.width / 2 - (r.left + r.width / 2) + k * 34;
+      const cy = box.top + Math.min(box.height, innerHeight) * .35 - (r.top + r.height / 2) + Math.abs(k) * 10;
+      from = `translate(${cx}px,${cy}px) rotate(${k * 5}deg) scale(.6)`;
+    } else {
+      const f = c._prev; if (!f) return;
+      from = `translate(${f.left - r.left}px,${f.top - r.top}px) scale(${f.width / r.width},${f.height / r.height})`;
+    }
+    c.animate([{ transform: from, opacity: fromFan ? 0 : 1 }, { transform: 'none', opacity: 1 }],
+      { duration: fromFan ? 900 : 500, delay: fromFan ? 140 + i * 70 : 0, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+  });
+}
+let currentFilter = 'all';
+function applyFilter(f, animate = true) {
+  currentFilter = f;
+  const cards = [...grid.children];
+  cards.forEach(c => c._prev = c.hidden ? null : c.getBoundingClientRect());
+  cards.forEach(c => c.hidden = !(f === 'all' || c.dataset.cat === f));
+  cards.forEach(c => c.classList.toggle('featured', f === 'all' && !!P.find(p => p.id === c.dataset.id).featured));
+  document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === f));
+  if (animate) {
+    const shown = cards.filter(c => !c.hidden);
+    const fresh = shown.filter(c => !c._prev);
+    deal(shown.filter(c => c._prev), false);
+    fresh.forEach((c, i) => !calm && c.animate([{ opacity: 0, transform: 'translateY(20px) rotate(-3deg)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: i * 60, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+  }
+}
+document.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
+
+/* ---------- play window ---------- */
+const dlg = document.getElementById('play'), scr = document.getElementById('pScreen'), tabs = document.getElementById('pTabs');
+let cur = null;
+function openPlay(id, fromEl) {
+  const p = P.find(x => x.id === id); if (!p) return;
+  cur = p; fillInfo(p);
+  const modes = [p.live && 'live', p.video && 'video', p.shots && 'shots'].filter(Boolean);
+  tabs.innerHTML = modes.map(m => `<button role="tab" type="button" data-mode="${m}">${t(m)}</button>`).join('') + `<span class="hint mono">${t('hint')}</span>`;
+  const show = () => { dlg.showModal(); setMode(modes[0]); };
+  if (document.startViewTransition && fromEl && !calm) {
+    fromEl.style.viewTransitionName = 'play';
+    const vt = document.startViewTransition(() => { fromEl.style.viewTransitionName = ''; scr.style.viewTransitionName = 'play'; show(); });
+    vt.ready.catch(() => {}); vt.finished.catch(() => {}).finally(() => scr.style.viewTransitionName = '');
+  } else show();
+}
+function fillInfo(p) {
+  const L = p[lang];
+  document.getElementById('pType').textContent = L.type;
+  document.getElementById('pTitle').textContent = p.title;
+  document.getElementById('pBody').textContent = L.body;
+  const n = document.getElementById('pNote'); n.hidden = !L.note; n.textContent = L.note || '';
+  document.getElementById('pStack').innerHTML = p.stack.map(s => `<span>${s}</span>`).join('');
+  document.getElementById('pActs').innerHTML = p.live ? `<a class="pill hot" href="${p.live}" target="_blank" rel="noopener">${t('open')} ↗</a>` : '';
+}
+function setMode(m) {
+  tabs.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.mode === m));
+  const p = cur; scr.className = 'screen' + (p.dark ? ' dark' : ''); scr.innerHTML = '';
+  if (m === 'live') {
+    const f = document.createElement('iframe');
+    f.src = p.live; f.title = p.title + ' live demo';
+    f.allow = 'autoplay; fullscreen; gamepad; clipboard-write; camera; microphone';
+    f.setAttribute('allowfullscreen', '');
+    const ld = document.createElement('div'); ld.className = 'loader mono'; ld.textContent = t('loading');
+    f.addEventListener('load', () => setTimeout(() => ld.classList.add('gone'), 300));
+    if (p.phone) { const ph = document.createElement('div'); ph.className = 'phone'; ph.append(f); scr.append(ph, ld); }
+    else scr.append(f, ld);
+  } else if (m === 'video') {
+    const v = document.createElement('video');
+    v.src = p.video; v.controls = true; v.autoplay = true; v.playsInline = true; if (p.vposter) v.poster = p.vposter;
+    scr.append(v);
+  } else {
+    const s = document.createElement('div'); s.className = 'shots';
+    p.shots.forEach(src => { const i = new Image(); i.src = src; i.alt = p.title + ' screen'; s.append(i); });
+    scr.append(s);
+  }
+}
+tabs.addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
+function closePlay() { dlg.close(); }
+dlg.addEventListener('close', () => { scr.innerHTML = ''; cur = null; });   // stops the game, the music and the video
+document.getElementById('pClose').addEventListener('click', closePlay);
+dlg.addEventListener('click', e => { if (e.target === dlg) closePlay(); });
+document.querySelectorAll('[data-open]').forEach(el => {
+  const go = () => openPlay(el.dataset.open, el.tagName === 'FIGURE' ? el : null);
+  el.addEventListener('click', go);
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+});
+
+/* ---------- language ---------- */
+function setLang(l) {
+  lang = l; localStorage.setItem('lang', l); document.documentElement.lang = l;
+  document.querySelectorAll('[data-t]').forEach(el => { const v = t(el.dataset.t); el.hasAttribute('data-html') ? el.innerHTML = v : el.textContent = v; });
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  const keep = grid.classList.contains('waiting');
+  renderHand(); if (keep) grid.classList.add('waiting');
+  if (cur) fillInfo(cur);
+}
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  if (e.target === grid) { grid.classList.remove('waiting'); deal([...grid.children].filter(c => !c.hidden), true); }
+  else e.target.classList.add('in');
+  io.unobserve(e.target);
+}), { threshold: .12 });
+setLang(lang);
+document.querySelectorAll('.rise').forEach(el => io.observe(el));
+io.observe(grid);
+if (new URLSearchParams(location.search).has('capture')) { grid.classList.remove('waiting'); document.querySelectorAll('.rise').forEach(el => el.classList.add('in')); }
+</script>
+</body>
+</html>
