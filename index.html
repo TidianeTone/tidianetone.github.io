@@ -4,24 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tidiane Sow · Apps, sites and games you can try</title>
-<meta name="description" content="Portfolio of Tidiane Sow, developer and AI integrator in Toulouse. Every project opens live: games, client websites, apps.">
+<meta name="description" content="Portfolio of Tidiane Sow, developer and AI integrator in Toulouse. Games, client websites, apps and creative tools, each one opens live or on video.">
 <meta property="og:title" content="Tidiane Sow · Apps, sites and games you can try">
-<meta property="og:description" content="Every card opens the real thing: a game you can play, a site you can click through, an app you can poke at.">
+<meta property="og:description" content="Games, client websites, apps and creative tools. Each project opens live or on video, right on the page.">
 <meta property="og:image" content="media/duel.jpg">
 <meta name="theme-color" content="#0d0b14">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a5b'/%3E%3Cstop offset='.5' stop-color='%23e368a8'/%3E%3Cstop offset='1' stop-color='%239b5cf0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='7' y='3' width='18' height='26' rx='3' transform='rotate(12 16 16)' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a5b'/%3E%3Cstop offset='.5' stop-color='%23e368a8'/%3E%3Cstop offset='1' stop-color='%239b5cf0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='24' height='24' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=DM+Mono:wght@400;500&display=swap">
-<link rel="preload" as="image" href="media/duel.jpg">
 <style>
 :root{
-  --ink:#0d0b14; --ink-2:#15111f; --line:rgba(245,233,226,.10); --line-2:rgba(245,233,226,.18);
+  --ink:#0d0b14; --line:rgba(245,233,226,.10); --line-2:rgba(245,233,226,.18);
   --glass:rgba(28,22,40,.55); --glass-2:rgba(40,30,56,.62);
   --lin:#F5E9E2; --mute:#b4a5ae; --dim:#8a7c87;
-  --amber:#ff8a5b; --rose:#e368a8; --prune:#9b5cf0; --indigo:#6f7fb8; --gold:#f2d08a;
+  --amber:#ff8a5b; --rose:#e368a8; --prune:#9b5cf0; --indigo:#7f8cc8; --gold:#f2d08a;
   --ramp:linear-gradient(100deg,#ff8a5b,#e368a8 46%,#9b5cf0);
   --display:"Bricolage Grotesque",system-ui,sans-serif; --mono:"DM Mono",ui-monospace,monospace;
-  --r:18px; --r-s:12px;
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -34,19 +33,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
 .grad{background:var(--ramp);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* ---------- backdrop: the projects themselves, blurred ---------- */
+/* backdrop: the projects themselves, blurred */
 .backdrop{position:fixed;inset:-10vmax;z-index:-2;display:grid;grid-template-columns:repeat(4,1fr);gap:2vmax;filter:blur(38px) saturate(1.25);opacity:.38;animation:drift 70s linear infinite alternate}
 .backdrop img{width:100%;height:100%;object-fit:cover;border-radius:3vmax}
 .veil{position:fixed;inset:0;z-index:-1;background:
   radial-gradient(60vw 50vh at 85% 0%,rgba(155,92,240,.28),transparent 70%),
   radial-gradient(50vw 45vh at 0% 30%,rgba(255,138,91,.18),transparent 70%),
-  linear-gradient(180deg,rgba(13,11,20,.55),rgba(13,11,20,.86) 45%,var(--ink) 85%)}
+  linear-gradient(180deg,rgba(13,11,20,.5),rgba(13,11,20,.86) 55%,var(--ink) 92%)}
 @keyframes drift{to{transform:translate3d(-4vmax,-6vmax,0) rotate(-2deg)}}
 
-/* ---------- top bar ---------- */
+/* top bar */
 .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px clamp(16px,4vw,48px);background:rgba(13,11,20,.6);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:750;font-size:19px;letter-spacing:-.02em;font-stretch:88%}
-.brand i{width:16px;height:22px;border-radius:4px;background:var(--ramp);transform:rotate(12deg);box-shadow:0 0 18px rgba(227,104,168,.5)}
+.brand i{width:18px;height:18px;border-radius:6px;background:var(--ramp)}
 .bar nav{display:flex;gap:4px;margin-left:8px}
 .bar nav a{text-decoration:none;color:var(--mute);padding:7px 12px;border-radius:99px;font-size:15px;transition:color .2s,background .2s}
 .bar nav a:hover{color:var(--lin);background:rgba(245,233,226,.06)}
@@ -54,107 +53,94 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lang button{background:none;border:0;border-radius:99px;padding:5px 11px;font-family:var(--mono);font-size:12px;color:var(--mute)}
 .lang button[aria-pressed=true]{background:var(--lin);color:var(--ink)}
 
-/* ---------- shared glass + pills ---------- */
-.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(245,233,226,.06)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3)}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;border:1px solid var(--line-2);background:rgba(245,233,226,.04);text-decoration:none;font-weight:550;font-size:15.5px;transition:transform .2s,border-color .2s,background .2s;white-space:nowrap}
 .pill:hover{transform:translateY(-2px);border-color:rgba(245,233,226,.35);background:rgba(245,233,226,.08)}
-.pill.hot{background:var(--ramp);border-color:transparent;color:#1a0f1c;box-shadow:0 8px 30px -8px rgba(227,104,168,.7)}
-.pill.hot:hover{box-shadow:0 12px 36px -8px rgba(227,104,168,.9)}
+.pill.hot{background:var(--ramp);border-color:transparent;color:#1a0f1c}
 .pill svg{width:16px;height:16px}
 
-/* ---------- hero ---------- */
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(40px,8vh,96px) 0 clamp(40px,7vh,80px)}
-.hero .kicker{display:inline-flex;align-items:center;gap:10px;color:var(--mute);margin-bottom:22px}
-.hero .kicker b{width:8px;height:8px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 4px rgba(227,104,168,.18);animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(227,104,168,0)}}
-h1{font-size:clamp(52px,8.4vw,118px);line-height:.9;letter-spacing:-.045em;font-weight:780;font-stretch:84%;margin:0 0 26px}
+/* hero */
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,4vw,64px);align-items:end;padding:clamp(36px,7vh,80px) 0 clamp(28px,5vh,56px)}
+h1{font-size:clamp(52px,8vw,112px);line-height:.9;letter-spacing:-.045em;font-weight:780;font-stretch:84%;margin:0}
 h1 span{display:block}
-.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:36em;margin:0 0 30px}
+.hero .side{display:flex;flex-direction:column;gap:22px;padding-bottom:6px}
+.lede{font-size:clamp(17px,1.4vw,19.5px);color:var(--mute);margin:0;max-width:34em}
 .lede strong{color:var(--lin);font-weight:600}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
 
-.pinned{padding:14px;display:flex;flex-direction:column;gap:14px;transform:rotate(1.2deg);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.pinned:hover{transform:rotate(0) translateY(-4px)}
-.pinned .top{display:flex;justify-content:space-between;align-items:center;color:var(--mute);padding:2px 4px}
-.pinned .top .tag{color:var(--gold)}
-.pinned figure{margin:0;border-radius:var(--r-s);overflow:hidden;aspect-ratio:16/9;position:relative;cursor:pointer}
-.pinned figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.pinned figure:hover img{transform:scale(1.04)}
-.pinned figure .play{position:absolute;inset:auto 12px 12px auto}
-.pinned h3{margin:0 4px;font-size:26px;letter-spacing:-.03em;font-stretch:88%;line-height:1}
-.pinned p{margin:0 4px;color:var(--mute);font-size:15px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:var(--r-s);overflow:hidden}
-.stats div{background:rgba(13,11,20,.55);padding:12px 12px 10px}
-.stats b{display:block;font-size:26px;font-weight:750;letter-spacing:-.03em;line-height:1}
-.stats span{color:var(--dim);font-size:11.5px}
+/* the shelf: every category visible at once, one unfolds */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin:0 0 18px}
+.head .mono{color:var(--rose)}
+h2{font-size:clamp(36px,4.6vw,62px);line-height:.92;letter-spacing:-.04em;font-weight:760;font-stretch:86%;margin:8px 0 0}
+.head p{color:var(--dim);margin:0;font-size:15px}
+section{scroll-margin-top:76px}
+.shelf{display:flex;gap:10px;height:clamp(520px,66vh,640px)}
+.cat{--c:var(--rose);position:relative;flex:1 1 0;min-width:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(170deg,var(--glass-2),rgba(16,12,24,.86));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:flex-grow .65s var(--ease),flex-basis .65s var(--ease),border-color .3s}
+.cat::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c);opacity:.9;z-index:2}
+.cat:hover{border-color:var(--line-2)}
+.shelf:not(.has-open) .cat:hover{flex-grow:1.25}
+.cat .tab{all:unset;position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding:22px 22px 24px;cursor:pointer;border-radius:inherit}
+.cat .tab:focus-visible{outline:2px solid var(--c);outline-offset:-4px}
+.cat .count{font-family:var(--mono);font-size:13px;color:var(--c);letter-spacing:.06em}
+.cat .name{font-size:clamp(30px,2.7vw,42px);line-height:.95;letter-spacing:-.035em;font-weight:760;font-stretch:86%;margin:0 0 12px}
+.cat ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;color:var(--mute);font-size:15px}
+.cat .peek{position:absolute;inset:58px 14px 150px;z-index:0;pointer-events:none}
+.cat .peek img{position:absolute;width:86%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid var(--line-2);box-shadow:0 20px 40px -20px #000;transition:transform .6s var(--ease)}
+.cat .peek img:nth-child(1){left:0;top:0;z-index:3}
+.cat .peek img:nth-child(2){right:0;top:26%;z-index:2;opacity:.8}
+.cat .peek img:nth-child(3){left:6%;top:52%;z-index:1;opacity:.6}
+.shelf:not(.has-open) .cat:hover .peek img:nth-child(1){transform:translateY(-6px)}
+.shelf:not(.has-open) .cat:hover .peek img:nth-child(2){transform:translateX(6px)}
+/* folded tabs while another category is open */
+.shelf.has-open .cat{flex:0 0 76px}
+.shelf.has-open .cat.open{flex:1 1 auto}
+.shelf.has-open .cat:not(.open) .peek,.shelf.has-open .cat:not(.open) ul,.shelf.has-open .cat:not(.open) .count{display:none}
+.shelf.has-open .cat:not(.open) .tab{justify-content:flex-end;align-items:center;padding:20px 0}
+.shelf.has-open .cat:not(.open) .name{writing-mode:vertical-rl;transform:rotate(180deg);font-size:28px;margin:0;white-space:nowrap}
+.cat.open .tab,.cat.open .peek{display:none}
+/* the unfolded category */
+.cat .inside{position:absolute;inset:0;display:none;flex-direction:column;padding:18px 0 0}
+.cat.open .inside{display:flex}
+.inside .top{display:flex;align-items:center;gap:14px;padding:0 22px 14px}
+.inside .top h3{margin:0;font-size:clamp(28px,2.6vw,38px);letter-spacing:-.035em;font-stretch:86%;font-weight:760;line-height:1}
+.inside .top .count{margin-top:4px}
+.inside .x{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);background:none;display:grid;place-items:center;font-size:20px;line-height:1}
+.inside .x:hover{background:rgba(245,233,226,.08)}
+.row{flex:1;min-height:0;display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 22px 20px;scrollbar-width:thin;scroll-padding-inline:22px;scrollbar-color:rgba(245,233,226,.2) transparent}
+.proj{flex:0 0 clamp(290px,30%,380px);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:16px;border:1px solid var(--line);background:rgba(13,11,20,.5);overflow:hidden;cursor:pointer;text-align:left;padding:0;transition:transform .3s var(--ease),border-color .3s}
+.proj:hover{transform:translateY(-4px);border-color:var(--line-2)}
+.proj .art{position:relative;aspect-ratio:16/10;background:#000;overflow:hidden;flex:none}
+.proj .art img,.proj .art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),opacity .4s}
+.proj:hover .art img{transform:scale(1.04)}
+.proj .art video{opacity:0}
+.proj.vid-on .art video{opacity:1}
+.badge{position:absolute;top:10px;right:10px;padding:5px 10px;border-radius:99px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:var(--ink)}
+.proj .body{display:flex;flex-direction:column;gap:7px;padding:14px 16px 16px;flex:1;min-height:0}
+.typeline{color:var(--dim);font-family:var(--mono);font-size:11.5px;letter-spacing:.04em}
+.proj h4{margin:0;font-size:25px;line-height:1;letter-spacing:-.03em;font-weight:740;font-stretch:88%}
+.proj p{margin:0;color:var(--mute);font-size:15px;line-height:1.42}
+.stack{display:flex;flex-wrap:wrap;gap:5px}
+.stack span{font-family:var(--mono);font-size:11.5px;padding:4px 8px;border-radius:7px;background:rgba(245,233,226,.06);border:1px solid var(--line);color:var(--mute)}
+.proj .stack{margin-top:auto;padding-top:6px}
+.proj .acts{display:flex;gap:6px;margin-top:8px}
+.proj .acts span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-size:13.5px;font-weight:550;border:1px solid var(--line-2)}
+.proj .acts span.go{background:var(--lin);color:var(--ink);border-color:transparent}
 
-/* ---------- section heads ---------- */
-section{scroll-margin-top:80px}
-.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin:0 0 26px}
-.head .mono{color:var(--rose);display:block;margin-bottom:10px}
-h2{font-size:clamp(40px,5.4vw,72px);line-height:.92;letter-spacing:-.04em;font-weight:760;font-stretch:86%;margin:0}
-.head p{color:var(--mute);max-width:30em;margin:12px 0 0}
-
-/* filter chips, the deck's colour identity */
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:99px}
-.chips button{border:0;background:none;border-radius:99px;padding:8px 14px;font-size:14.5px;color:var(--mute);display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
-.chips button i{width:9px;height:12px;border-radius:2px;transform:rotate(10deg)}
-.chips button[aria-pressed=true]{background:var(--lin);color:var(--ink)}
-.chips button:not([aria-pressed=true]):hover{color:var(--lin);background:rgba(245,233,226,.06)}
-
-/* ---------- the hand ---------- */
-.hand{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1400px;padding-bottom:20px}
-.card{--c:var(--rose);position:relative;display:flex;flex-direction:column;padding:10px;border-radius:20px;background:linear-gradient(160deg,var(--glass-2),rgba(20,15,30,.75));border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;cursor:pointer;outline:none}
-.card[hidden]{display:none}
-.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(150deg,var(--c),transparent 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;pointer-events:none}
-.card.featured::before{background:linear-gradient(150deg,var(--gold),var(--rose) 40%,transparent 70%);opacity:.9}
-.card:hover,.card:focus-visible{border-color:var(--line-2);box-shadow:0 30px 60px -28px rgba(0,0,0,.9)}
-.card .sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(245,233,226,.10),transparent 45%);opacity:0;transition:opacity .3s}
-.card:hover .sheen{opacity:1}
-.card .art{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#000}
-.card .art img,.card .art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .4s}
-.card:hover .art img{transform:scale(1.05)}
-.card .art video{opacity:0}
-.card.vid-on .art video{opacity:1}
-.cost{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:7px;padding:5px 10px 5px 8px;border-radius:99px;background:rgba(13,11,20,.72);backdrop-filter:blur(8px);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-.cost i{width:8px;height:11px;border-radius:2px;background:var(--c);transform:rotate(10deg)}
-.badge{position:absolute;top:10px;right:10px;padding:5px 10px;border-radius:99px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--lin);color:var(--ink)}
-.badge.client{background:var(--gold)}
-.card .body{display:flex;flex-direction:column;gap:8px;padding:14px 8px 6px;flex:1}
-.card .typeline{color:var(--dim);font-family:var(--mono);font-size:11.5px;letter-spacing:.04em}
-.card h3{margin:0;font-size:28px;line-height:1;letter-spacing:-.035em;font-weight:740;font-stretch:88%}
-.card p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.45}
-.card .acts{display:flex;gap:8px;margin-top:auto;padding-top:12px}
-.card .acts span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;font-size:13.5px;font-weight:550;border:1px solid var(--line-2)}
-.card .acts span.go{background:var(--lin);color:var(--ink);border-color:transparent}
-.card.featured{grid-column:span 2;grid-row:span 2}
-.card.featured .art{aspect-ratio:auto;flex:1;min-height:300px}
-.card.featured h3{font-size:clamp(36px,4vw,54px)}
-.card.featured p{font-size:17px;max-width:34em}
-.card.featured .body{flex:none}
-.card .more{display:none}
-.card.featured .more{display:block;font-size:15px;color:var(--dim)}
-
-/* ---------- bench / about ---------- */
-.bench{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:clamp(70px,12vh,140px)}
-.bench .glass{padding:clamp(22px,3vw,36px)}
-.bench h2{margin-bottom:18px}
-.bench p{color:var(--mute);margin:0 0 14px;max-width:38em}
-.bench p strong{color:var(--lin);font-weight:600}
-.skills{display:flex;flex-direction:column;gap:14px}
-.skills div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.skills div:last-child{border:0;padding-bottom:0}
-.skills b{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--rose);font-weight:500;padding-top:3px}
-.skills span{color:var(--mute);font-size:15px}
+/* tools */
+.tools{margin-top:clamp(64px,11vh,120px)}
+.tools .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.tools .grid div{background:rgba(20,15,30,.82);padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.tools b{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--rose);font-weight:500}
+.tools span{color:var(--mute);font-size:15.5px}
 .contact{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:clamp(24px,3vw,40px)}
-.contact h2{font-size:clamp(34px,4.2vw,58px)}
+.contact h2{font-size:clamp(34px,4.2vw,58px);margin:0}
 footer{padding:50px 0 60px;color:var(--dim);font-size:13.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
-/* ---------- the play window ---------- */
-dialog.play{width:min(1360px,96vw);height:min(860px,92vh);max-width:none;max-height:none;padding:0;border:1px solid var(--line-2);border-radius:22px;background:rgba(17,13,26,.92);color:var(--lin);overflow:hidden;box-shadow:0 40px 120px -20px rgba(0,0,0,.9)}
+/* the project window */
+dialog.play{width:min(1360px,96vw);height:min(860px,92vh);max-width:none;max-height:none;padding:0;border:1px solid var(--line-2);border-radius:22px;background:rgba(17,13,26,.94);color:var(--lin);overflow:hidden;box-shadow:0 40px 120px -20px rgba(0,0,0,.9)}
 dialog.play::backdrop{background:rgba(8,6,12,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-dialog.play[open]{display:grid;grid-template-columns:1fr 330px}
+dialog.play[open]{display:grid;grid-template-columns:1fr 340px}
 .stage{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;background:#07060b}
 .tabs{display:flex;gap:4px;padding:10px;border-bottom:1px solid var(--line)}
 .tabs button{border:0;background:none;padding:7px 13px;border-radius:99px;font-size:14px;color:var(--mute)}
@@ -163,7 +149,7 @@ dialog.play[open]{display:grid;grid-template-columns:1fr 330px}
 .screen{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
 .screen iframe{width:100%;height:100%;border:0;background:#fff}
 .screen.dark iframe{background:#000}
-.screen .phone{height:min(100%,780px);aspect-ratio:9/19;border-radius:38px;padding:10px;background:#1b1622;border:1px solid var(--line-2);box-shadow:0 30px 80px -30px #000}
+.screen .phone{height:min(100%,780px);aspect-ratio:9/19;border-radius:38px;padding:10px;background:#1b1622;border:1px solid var(--line-2)}
 .screen .phone iframe{border-radius:30px}
 .screen video{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;background:#000}
 .screen .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;height:100%;padding:18px;align-items:center}
@@ -174,43 +160,52 @@ dialog.play[open]{display:grid;grid-template-columns:1fr 330px}
 .info .x{align-self:flex-end;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);background:none;display:grid;place-items:center;font-size:20px;line-height:1;margin:-6px -6px 0 0}
 .info .x:hover{background:rgba(245,233,226,.08)}
 .info h3{margin:0;font-size:38px;line-height:.95;letter-spacing:-.035em;font-stretch:88%;font-weight:760}
-.info .typeline{color:var(--rose);font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+.info .typeline{color:var(--rose);font-size:12px}
 .info p{margin:0;color:var(--mute);font-size:15.5px}
 .info .note{font-size:13.5px;color:var(--dim);border-left:2px solid var(--rose);padding-left:12px}
-.stack{display:flex;flex-wrap:wrap;gap:6px}
-.stack span{font-family:var(--mono);font-size:11.5px;padding:5px 9px;border-radius:8px;background:rgba(245,233,226,.06);border:1px solid var(--line);color:var(--mute)}
 .info .acts{margin-top:auto;display:flex;flex-direction:column;gap:8px}
 .info .acts .pill{justify-content:center}
 
-/* ---------- motion ---------- */
-::view-transition-group(play){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-.rise{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rise{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rise.in{opacity:1;transform:none}
-.hand.waiting .card{opacity:0}
 @media (prefers-reduced-motion:reduce){
-  .backdrop{animation:none}.rise{opacity:1;transform:none;transition:none}.hand.waiting .card{opacity:1}
-  .card,.pinned{transition:none}.hero .kicker b{animation:none}
+  .backdrop{animation:none}.rise{opacity:1;transform:none;transition:none}
+  .cat,.proj,.cat .peek img{transition:none}
 }
 
-/* ---------- smaller screens ---------- */
 @media (max-width:1020px){
-  .hero{grid-template-columns:1fr}
-  .pinned{transform:none;max-width:560px}
-  .hand{grid-template-columns:repeat(2,1fr)}
-  .bench{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr;align-items:start}
+  .tools .grid{grid-template-columns:repeat(2,1fr)}
   dialog.play[open]{grid-template-columns:1fr;grid-template-rows:1fr auto}
   .info{border-left:0;border-top:1px solid var(--line);max-height:32vh}
   .info .acts{flex-direction:row;flex-wrap:wrap}
 }
+/* phones: the shelf stacks, the open category still scrolls sideways */
+@media (max-width:820px){
+  .shelf{flex-direction:column;height:auto}
+  .cat{flex:none;height:132px}
+  .shelf:not(.has-open) .cat:hover{flex-grow:0}
+  .cat .tab{flex-direction:row;align-items:flex-end;padding:18px}
+  .cat .tab > div:last-child{flex:1;min-width:0}
+  .cat .tab .count{position:absolute;top:16px;left:18px}
+  .cat .name{margin:0 0 4px}
+  .cat ul{flex-direction:row;flex-wrap:wrap;gap:2px 10px;font-size:13.5px}
+  .cat .peek{inset:14px 14px 14px auto;width:38%}
+  .cat .peek img{width:100%}
+  .cat .peek img:nth-child(n+2){display:none}
+  .shelf.has-open .cat{flex:none;height:64px}
+  .shelf.has-open .cat.open{height:auto}
+  .shelf.has-open .cat:not(.open) .tab{flex-direction:row;justify-content:flex-start;align-items:center;padding:0 18px}
+  .shelf.has-open .cat:not(.open) .name{writing-mode:horizontal-tb;transform:none;font-size:24px}
+  .cat.open .inside{position:relative}
+  .row{flex:none;padding-bottom:16px}
+  .proj{flex-basis:82%}
+}
 @media (max-width:640px){
   body{font-size:16px}
   .bar nav{display:none}
-  .hand{grid-template-columns:1fr}
-  .card.featured{grid-column:auto;grid-row:auto}
-  .card.featured .art{aspect-ratio:16/10;min-height:0}
-  .skills div{grid-template-columns:1fr;gap:4px}
+  .tools .grid{grid-template-columns:1fr}
   dialog.play{width:100vw;height:100dvh;border-radius:0;border:0}
-  .stats b{font-size:22px}
 }
 </style>
 </head>
@@ -221,8 +216,8 @@ dialog.play[open]{display:grid;grid-template-columns:1fr 330px}
 <header class="bar">
   <a class="brand" href="#top" aria-label="Tidiane Sow, home"><i></i>Tidiane Sow</a>
   <nav aria-label="Sections">
-    <a href="#hand" data-t="nav.hand">The hand</a>
-    <a href="#bench" data-t="nav.bench">The bench</a>
+    <a href="#work" data-t="nav.work">Work</a>
+    <a href="#tools" data-t="nav.tools">Tools</a>
     <a href="#contact" data-t="nav.contact">Contact</a>
   </nav>
   <div class="lang" role="group" aria-label="Language">
@@ -233,59 +228,29 @@ dialog.play[open]{display:grid;grid-template-columns:1fr 330px}
 
 <main id="top" class="wrap">
   <section class="hero">
-    <div>
-      <div class="kicker mono rise"><b></b><span data-t="hero.kicker">Developer &amp; AI integrator · Toulouse</span></div>
-      <h1 class="rise"><span data-t="hero.h1a">Built it.</span><span class="grad" data-t="hero.h1b">Now play it.</span></h1>
-      <p class="lede rise" data-t="hero.lede" data-html>About twenty apps shipped, several <strong>in production with clients</strong>. Every card on this page opens the real thing: a game you can play, a site you can click through, an app you can poke at.</p>
-      <div class="ctas rise">
-        <button class="pill hot" type="button" data-open="duel"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg><span data-t="hero.play">Play Duel the Myst</span></button>
-        <a class="pill" href="#hand" data-t="hero.see">See the whole hand</a>
+    <h1 class="rise"><span data-t="hero.h1a">Built it.</span><span class="grad" data-t="hero.h1b">Now try it.</span></h1>
+    <div class="side rise">
+      <p class="lede" data-t="hero.lede" data-html>Developer and AI integrator in Toulouse. About twenty apps shipped, several <strong>in production with clients</strong>. Open a category below: every project runs live or on video, right on this page.</p>
+      <div class="ctas">
+        <a class="pill hot" href="#work" data-t="hero.browse">Browse the work</a>
         <a class="pill" href="https://github.com/TidianeTone" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>GitHub</a>
       </div>
     </div>
-    <aside class="pinned glass rise" aria-label="Featured project">
-      <div class="top mono"><span class="tag" data-t="pin.tag">Pinned · new run</span><span data-t="pin.free">Free · in browser</span></div>
-      <figure data-open="duel" role="button" tabindex="0" aria-label="Play Duel the Myst">
-        <img src="media/duel.jpg" alt="Duel the Myst: a fight on the grid, General against General" width="1280" height="720">
-        <span class="pill hot play"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg><span data-t="pin.cta">Play now</span></span>
-      </figure>
-      <h3>Duel the Myst</h3>
-      <p data-t="pin.line">A tactical card roguelike where your General absorbs its own minions.</p>
-      <div class="stats">
-        <div><b>569</b><span class="mono" data-t="pin.s1">cards</span></div>
-        <div><b>6</b><span class="mono" data-t="pin.s2">classes</span></div>
-        <div><b>EN/FR</b><span class="mono" data-t="pin.s3">languages</span></div>
-      </div>
-    </aside>
   </section>
 
-  <section id="hand">
+  <section id="work">
     <div class="head rise">
-      <div>
-        <span class="mono" data-t="hand.kicker">Opening hand</span>
-        <h2 data-t="hand.title">Pick a card.</h2>
-        <p data-t="hand.lede">Each card plays the project live in a window on this page. Games load in a few seconds; client data stays private, so those come as videos.</p>
-      </div>
-      <div class="chips glass" role="group" aria-label="Filter projects">
-        <button type="button" data-filter="all" aria-pressed="true" data-t="f.all">All</button>
-        <button type="button" data-filter="game" aria-pressed="false"><i style="background:var(--amber)"></i><span data-t="f.game">Games</span></button>
-        <button type="button" data-filter="web" aria-pressed="false"><i style="background:var(--rose)"></i><span data-t="f.web">Websites</span></button>
-        <button type="button" data-filter="app" aria-pressed="false"><i style="background:var(--prune)"></i><span data-t="f.app">Apps</span></button>
-        <button type="button" data-filter="toy" aria-pressed="false"><i style="background:var(--indigo)"></i><span data-t="f.toy">Creative tools</span></button>
-      </div>
+      <div><span class="mono" data-t="work.kicker">Work</span><h2 data-t="work.title">Pick a category.</h2></div>
+      <p data-t="work.hint">Click a column to unfold it. Click a project to open it.</p>
     </div>
-    <div class="hand waiting" id="handGrid"></div>
+    <div class="shelf rise" id="shelf"></div>
   </section>
 
-  <section id="bench" class="bench">
-    <div class="glass rise">
-      <span class="mono" style="color:var(--rose);display:block;margin-bottom:10px" data-t="bench.kicker">The bench</span>
-      <h2 data-t="bench.title">More craftsman than artist.</h2>
-      <p data-t="bench.p1" data-html>Self-taught developer, trained in a work-study web program, now shipping apps <strong>alone, end to end</strong>: the idea, the code, the design, the deploy, the guide for the client.</p>
-      <p data-t="bench.p2" data-html>My edge is <strong>putting AI to work without losing control of it</strong>: pipelines that run on the machine, multi-agent orchestration, LLM APIs with the cost announced before and measured after.</p>
-      <p data-t="bench.p3" data-html>Off the clock I draw, take games apart to learn how they're built, and play fighting games far too seriously.</p>
+  <section id="tools" class="tools">
+    <div class="head rise">
+      <div><span class="mono" data-t="tools.kicker">Tools</span><h2 data-t="tools.title">What I build with.</h2></div>
     </div>
-    <div class="glass rise skills">
+    <div class="grid rise">
       <div><b data-t="sk.ai">AI pipelines</b><span>faster-whisper, Demucs, NLLB-200, PyTorch, Ollama, ffmpeg</span></div>
       <div><b data-t="sk.llm">LLM &amp; agents</b><span>Claude API, DeepSeek, Claude Code multi-agent</span></div>
       <div><b data-t="sk.vision">Vision</b><span>MediaPipe, OpenCV, live webcam, Stable Diffusion</span></div>
@@ -297,7 +262,7 @@ dialog.play[open]{display:grid;grid-template-columns:1fr 330px}
 
   <section id="contact" class="glass contact rise">
     <div>
-      <span class="mono" style="color:var(--rose);display:block;margin-bottom:10px" data-t="c.kicker">Your turn</span>
+      <span class="mono" style="color:var(--rose);display:block;margin-bottom:10px" data-t="c.kicker">Contact</span>
       <h2 data-t="c.title">Got a project in mind?</h2>
     </div>
     <div class="ctas">
@@ -329,17 +294,32 @@ dialog.play[open]{display:grid;grid-template-columns:1fr 330px}
 </dialog>
 
 <script>
-/* ---------- the deck ---------- */
-const CAT = {game:'var(--amber)', web:'var(--rose)', app:'var(--prune)', toy:'var(--indigo)'};
+/* ---------- categories, in shelf order ---------- */
+const CATS = [
+  {id:'game', c:'var(--amber)'},
+  {id:'web',  c:'var(--rose)'},
+  {id:'app',  c:'var(--prune)'},
+  {id:'toy',  c:'var(--indigo)'},
+  {id:'mod',  c:'var(--gold)'},
+];
+/* ---------- projects: video first in the window when there is one ---------- */
 const P = [
- {id:'duel', cat:'game', featured:true, title:'Duel the Myst', poster:'media/duel.jpg', live:'https://duel-the-myst.vercel.app', dark:true,
-  stack:['Godot 4','GDScript','Python','Web export','Vercel'],
+ {id:'duel', cat:'game', title:'Duel the Myst', poster:'media/duel.jpg', live:'https://duel-the-myst.vercel.app', dark:true,
+  stack:['Godot 4','GDScript','Python','Web export'],
   en:{type:'Tactical card roguelike', line:'A tactical card roguelike where your General absorbs its own minions.',
       body:'Runs on a branching map, fights on a grid. The core move, Absorb, lets your General take a minion’s attack and every keyword it has. Each hit costs a charge, and at zero the minion is gone for the rest of the run. 569 cards, six classes, English and French, balanced by a council of bot players running hundreds of runs.',
       note:'Fan project: the art and card data come from Duelyst. Click inside the game once to give it the keyboard.'},
   fr:{type:'Roguelike tactique à cartes', line:'Un roguelike tactique à cartes où ton Général absorbe ses propres serviteurs.',
       body:'Une carte à embranchements, des combats sur grille. Le coup central, Absorber, donne au Général l’attaque d’un serviteur et tous ses mots-clés. Chaque coup reçu coûte une charge, et à zéro le serviteur est perdu pour la run. 569 cartes, six classes, anglais et français, équilibré par un conseil de joueurs robots qui enchaîne des centaines de runs.',
       note:'Projet de fan : les illustrations et les cartes viennent de Duelyst. Clique une fois dans le jeu pour lui donner le clavier.'}},
+ {id:'tunerunner', cat:'game', title:'TuneRunner', poster:'media/tunerunner.jpg', video:'media/tunerunner.mp4', dark:true,
+  stack:['Godot 4','GDScript','Jolt physics','Audio analysis'],
+  en:{type:'Music-driven free run · In progress', line:'A first-person free run whose course is drawn by the song you drop in.',
+      body:'Drop in any track: TuneRunner reads its beats and intensity and builds a course from them. Run, jump, slide, surf ramps, wall-run, swing on the grapple; the fall lands on the drop and wall bounces come in the fast passages. No timing score: it’s free running, the rhythm is felt, not graded. A test bot runs every track to keep courses in sync and runnable.',
+      note:'Not released yet, so it’s shown on video: the test bot running a course on one of my own tracks.'},
+  fr:{type:'Free run musical · En cours', line:'Une course libre à la première personne, sur un parcours dessiné par le morceau que tu déposes.',
+      body:'On dépose n’importe quel morceau : TuneRunner lit ses temps et son intensité et en tire un parcours. On court, on saute, on glisse, on surfe, on court sur les murs, on se balance au grappin ; la chute tombe sur le drop, les rebonds muraux sur les passages rapides. Aucune note de timing : c’est du free run, le rythme se sent, il ne se juge pas. Un bot de test court chaque morceau pour garder les parcours calés et faisables.',
+      note:'Pas encore sorti, donc montré en vidéo : le bot de test qui court un parcours sur un de mes morceaux.'}},
  {id:'toner', cat:'game', title:'TonerTactic', poster:'media/toner.jpg', live:'https://tidianetone.github.io/TonerTactic/', dark:true,
   stack:['Godot 4','GDScript','Blender Python','Claude Code','GitHub Actions','WebGL'],
   en:{type:'Voxel tactics roguelike', line:'Turn-based fights on voxel maps, with more than 700 illustrated cards.',
@@ -355,7 +335,7 @@ const P = [
   fr:{type:'Site de restaurant · Client', line:'Le site d’un fast-food halal toulousain, avec configurateur de tacos et panier.',
       body:'Construit sur la vraie carte du restaurant, lue directement sur sa plateforme de commande plutôt que retapée. On compose son tacos, on remplit le panier, et la commande part vers le service que le restaurant utilise déjà.'}},
  {id:'nailosaurus', cat:'web', title:'Nailosaurus', poster:'media/nailosaurus.jpg', live:'https://tidianetone.github.io/nailosaurus/',
-  stack:['HTML','CSS','JavaScript','Scroll animation','GitHub Pages'],
+  stack:['HTML','CSS','JavaScript','Scroll animation'],
   en:{type:'Studio showcase · Proposal', line:'A loud, riso-print showcase for a Toulouse nail-art studio.',
       body:'The brief: colourful, expressive, sunny, and a few dinosaurs because the owner loves them. Fanzine and screen-print references, a wall of designs up front, then the four nail-art levels with their prices, then booking.'},
   fr:{type:'Vitrine de salon · Proposition', line:'Une vitrine façon risographie pour une onglerie nail art de Toulouse.',
@@ -363,163 +343,182 @@ const P = [
  {id:'crible', cat:'app', title:'CV Crible', poster:'media/crible-live.jpg', live:'https://cvcrible.vercel.app', video:'media/crible.mp4', vposter:'media/crible.jpg',
   stack:['React','Node.js','Claude API','DeepSeek API','Vercel'],
   en:{type:'Job search app', line:'Pulls job offers from three platforms and ranks them against your CV.',
-      body:'Drop in a CV: it reads it, searches three job boards, scores every offer against your profile and only shows what fits. For any offer it drafts a cover letter and lists what a recruiter will find missing in ten seconds.'},
+      body:'Drop in a CV: it reads it, searches three job boards, scores every offer against your profile and only shows what fits. For any offer it drafts a cover letter and lists what a recruiter will find missing in ten seconds.',
+      note:'Watch the video first, then switch to “Try it” to use it with your own CV.'},
   fr:{type:'Appli de recherche d’emploi', line:'Rassemble les offres de trois plateformes et les classe selon ton CV.',
-      body:'On dépose un CV : l’appli le lit, interroge trois sites d’emploi, note chaque offre contre le profil et ne montre que ce qui colle. Pour chaque offre, elle prépare une lettre de motivation et liste ce qu’un recruteur verra manquer en dix secondes.'}},
- {id:'oilmaker', cat:'toy', title:'OILMAKER', poster:'media/oilmaker.jpg', live:'https://tidianetone.github.io/oildeck/', video:'media/oilmaker.mp4', dark:true,
-  stack:['Electron','WebGL shaders','Web Audio','Browser extension'],
-  en:{type:'Creative tool + extension', line:'Shape living oil wallpapers with a card you throw around, then watch them dance to music.',
-      body:'OILMAKER is a desktop toy where a single card is the controller: fling it to stir the fluid, scroll to turn the hue, flip it for the settings, and export the result as an animated wallpaper in one click. Its sidekick Ferrolizer is a browser extension that makes the oil react to whatever YouTube is playing: kicks shift the hue, the drop swaps the whole palette.',
-      note:'The live tab is Oildeck, the web version: press Play and drop in your own track.'},
-  fr:{type:'Outil créatif + extension', line:'Façonner des fonds d’huile vivants avec une carte qu’on lance, puis les faire danser sur la musique.',
-      body:'OILMAKER est un jouet de bureau où une seule carte sert de manette : on la lance pour agiter le fluide, la molette tourne la teinte, on la retourne pour les réglages, et le résultat part en fond d’écran animé en un clic. Son acolyte Ferrolizer est une extension de navigateur qui fait réagir l’huile à ce que joue YouTube : les kicks décalent la teinte, le drop échange toute la palette.',
-      note:'L’onglet en direct, c’est Oildeck, la version web : appuie sur Jouer et dépose ton propre morceau.'}},
+      body:'On dépose un CV : l’appli le lit, interroge trois sites d’emploi, note chaque offre contre le profil et ne montre que ce qui colle. Pour chaque offre, elle prépare une lettre de motivation et liste ce qu’un recruteur verra manquer en dix secondes.',
+      note:'Regarde d’abord la vidéo, puis passe sur « Tester » pour l’essayer avec ton propre CV.'}},
  {id:'optiscience', cat:'app', title:'Optiscience', poster:'media/optiscience.jpg', live:'https://optiscience-web.vercel.app', phone:true,
   shots:['media/optiscience.jpg','media/optiscience-2.jpg','media/optiscience-3.jpg'],
-  stack:['Python','FastAPI','pywebview','Playwright','Claude API','DeepSeek API','PWA'],
+  stack:['Python','FastAPI','pywebview','Playwright','Claude API','PWA'],
   en:{type:'Visual inspiration library', line:'Collects the images you like, sorts them by style and hands you their gradients.',
       body:'Gather references, Pinterest boards included. Optiscience describes each image, files it by style and pulls out its colours as gradients you can drop straight into Photoshop or Clip Studio Paint. Desktop app, plus a pocket version for the phone that works offline and pairs over local Wi‑Fi.',
-      note:'The live tab is the pocket version, which starts empty: add a photo to see it work. The desktop app is in Screens.'},
+      note:'“Try it” is the pocket version, which starts empty: add a photo to see it work. The desktop app is in Screens.'},
   fr:{type:'Bibliothèque d’inspiration visuelle', line:'Collecte les images qui te plaisent, les range par style et te donne leurs dégradés.',
       body:'On rassemble ses références, tableaux Pinterest compris. Optiscience décrit chaque image, la classe par style et en extrait les couleurs en dégradés à déposer directement dans Photoshop ou Clip Studio Paint. Une appli de bureau, et une version de poche pour le téléphone qui marche hors ligne et s’appaire en Wi‑Fi local.',
-      note:'L’onglet en direct est la version de poche, vide au départ : ajoute une photo pour la voir marcher. L’appli de bureau est dans Écrans.'}},
+      note:'« Tester » ouvre la version de poche, vide au départ : ajoute une photo pour la voir marcher. L’appli de bureau est dans Écrans.'}},
  {id:'gentiane', cat:'app', title:'Gentiane', poster:'media/gentiane-poster.jpg', live:'https://gentiane.vercel.app', video:'media/gentiane.mp4', vposter:'media/gentiane.jpg', phone:true,
   stack:['PWA','JavaScript','Offline first','Vercel'],
   en:{type:'Emotion journal · PWA', line:'An offline emotion journal, made to be suggested by therapists.',
       body:'It started from a therapy workbook exercise that a child had been handed on a blank, colourless sheet. Gentiane turns it into a calm app: name the emotion, grade its intensity, note what you were doing and what you felt in your body. Nothing leaves the phone, and showing it to someone is always a choice.'},
   fr:{type:'Journal des émotions · PWA', line:'Un journal des émotions hors ligne, pensé pour être proposé par des psys.',
       body:'Tout part d’un exercice de cahier thérapeutique qu’une enfant avait reçu sur une feuille blanche, sans couleur. Gentiane en fait une appli apaisée : nommer l’émotion, graduer son intensité, noter ce qu’on faisait et ce qu’on ressentait dans le corps. Rien ne quitte le téléphone, et montrer reste toujours un choix.'}},
+ {id:'oilmaker', cat:'toy', title:'OILMAKER', poster:'media/oilmaker.jpg', live:'https://tidianetone.github.io/oildeck/', video:'media/oilmaker.mp4', dark:true,
+  stack:['Electron','WebGL shaders','Web Audio','Browser extension'],
+  en:{type:'Wallpaper toy + extension', line:'Shape living oil wallpapers with a card you throw around, then watch them dance to music.',
+      body:'A desktop toy where a single card is the controller: fling it to stir the fluid, scroll to turn the hue, flip it for the settings, and export the result as an animated wallpaper in one click. Its sidekick Ferrolizer is a browser extension that makes the oil react to whatever YouTube is playing: kicks shift the hue, the drop swaps the whole palette.',
+      note:'“Try it” opens Oildeck, the web version: press Play and drop in your own track.'},
+  fr:{type:'Fonds animés + extension', line:'Façonner des fonds d’huile vivants avec une carte qu’on lance, puis les faire danser sur la musique.',
+      body:'Un jouet de bureau où une seule carte sert de manette : on la lance pour agiter le fluide, la molette tourne la teinte, on la retourne pour les réglages, et le résultat part en fond d’écran animé en un clic. Son acolyte Ferrolizer est une extension de navigateur qui fait réagir l’huile à ce que joue YouTube : les kicks décalent la teinte, le drop échange toute la palette.',
+      note:'« Tester » ouvre Oildeck, la version web : appuie sur Jouer et dépose ton propre morceau.'}},
+ {id:'dismember', cat:'toy', title:'Dismember', poster:'media/dismember.jpg', shots:['media/dismember.jpg','media/dismember-2.jpg'],
+  stack:['Python','Demucs','librosa','Web Audio','ffmpeg'],
+  en:{type:'Breakcore generator', line:'Turns any song into a breakcore drum track you can rework by hand.',
+      body:'It pulls the drums out of a song, slices them at every hit, then reshuffles the slices into new breaks, with rolls and ratchets, on an editable grid. Generate, tweak by hand, export as WAV or MP3, with the rest of the song stretched underneath if you want it.',
+      note:'Runs on the local machine (the drum separation needs the GPU), so it’s shown in screens.'},
+  fr:{type:'Générateur de breakcore', line:'Transforme n’importe quel morceau en batterie breakcore, retouchable à la main.',
+      body:'Il extrait la batterie d’un morceau, la découpe à chaque frappe, puis remélange les tranches en nouveaux breaks, avec rolls et ratchets, sur une grille éditable. On génère, on retouche, on exporte en WAV ou MP3, avec le reste du morceau étiré dessous si on veut.',
+      note:'Tourne en local (la séparation de la batterie demande la carte graphique), donc montré en captures.'}},
+ {id:'kapish', cat:'toy', title:'Kapish', poster:'media/kapish.jpg', shots:['media/kapish.jpg','media/kapish-2.jpg'],
+  stack:['Python','faster-whisper','Demucs','NLLB-200','PyTorch','ffmpeg'],
+  en:{type:'Local subtitler & translator', line:'Subtitles any video and translates it to French, without anything leaving the computer.',
+      body:'A video goes in and comes out subtitled in its own language and in French: voice pulled away from the music, transcribed, then translated, all on the local graphics card. Used on anime episodes and talks. The interface is an arcade cabinet; the video itself is never touched.',
+      note:'Runs on the local GPU with large models, so it’s shown in screens.'},
+  fr:{type:'Sous-titreur et traducteur local', line:'Sous-titre n’importe quelle vidéo et la traduit en français, sans que rien ne quitte l’ordinateur.',
+      body:'Une vidéo entre, elle ressort sous-titrée dans sa langue et en français : la voix séparée de la musique, transcrite, puis traduite, le tout sur la carte graphique. Utilisé sur des épisodes d’animés et des conférences. L’interface est une borne d’arcade ; la vidéo, elle, n’est jamais touchée.',
+      note:'Tourne sur la carte graphique avec de gros modèles, donc montré en captures.'}},
+ {id:'tidiadi', cat:'toy', title:'Tidi-a-di', poster:'media/tidiadi.jpg', shots:['media/tidiadi.jpg'],
+  stack:['Python','FastAPI','faster-whisper','PWA'],
+  en:{type:'Personal voice dictation', line:'Local voice dictation that writes the way I write.',
+      body:'Whisper running on the PC’s graphics card, steered by a lexicon built from my own writing: recurring names, franglais, verbal tics. Dictate live, or import a batch of voice memos from the phone over local Wi‑Fi; they come back in order with their real time stamps, hesitations cleaned up, style left alone.',
+      note:'Personal tool running on the local GPU, so it’s shown in screens.'},
+  fr:{type:'Dictée vocale perso', line:'Une dictée vocale locale qui écrit comme j’écris.',
+      body:'Whisper sur la carte graphique du PC, guidé par un lexique tiré de mes propres textes : prénoms récurrents, franglais, tics de langage. On dicte en direct, ou on importe un lot de mémos vocaux depuis le téléphone en Wi‑Fi local ; ils reviennent dans l’ordre avec leur vraie heure, les hésitations nettoyées, le style intact.',
+      note:'Outil perso qui tourne sur la carte graphique, donc montré en captures.'}},
+ {id:'dst', cat:'mod', title:'Tidiane T', poster:'media/dst.jpg', shots:['media/dst.jpg','media/dst-2.jpg','media/dst-3.jpg'], link:'https://steamcommunity.com/sharedfiles/filedetails/?id=3810544368',
+  stack:['Lua','Python','Binary formats','Steam Workshop'],
+  en:{type:'Don’t Starve Together character', line:'A playable character for Don’t Starve Together, published on the Steam Workshop.',
+      body:'Built without Klei’s official mod tools: a small Python toolchain reads and writes the game’s own animation and texture formats, rebuilds and recolours the base character, adds the dreadlocks, then renders the packed mod to check it before release. Custom portrait, icons and items.',
+      note:'Get it on the Steam Workshop to play it in game.'},
+  fr:{type:'Personnage Don’t Starve Together', line:'Un personnage jouable pour Don’t Starve Together, publié sur le Workshop Steam.',
+      body:'Fait sans les outils de mod officiels de Klei : une petite chaîne Python lit et écrit les formats d’animation et de texture du jeu, reconstruit et recolore le personnage de base, ajoute les dreads, puis rend le mod empaqueté pour le vérifier avant publication. Portrait, icônes et objets sur mesure.',
+      note:'À récupérer sur le Workshop Steam pour le jouer en jeu.'}},
 ];
 
 const T = {
- en:{'nav.hand':'The hand','nav.bench':'The bench','nav.contact':'Contact',
-  'hero.kicker':'Developer & AI integrator · Toulouse','hero.h1a':'Built it.','hero.h1b':'Now play it.',
-  'hero.lede':'About twenty apps shipped, several <strong>in production with clients</strong>. Every card on this page opens the real thing: a game you can play, a site you can click through, an app you can poke at.',
-  'hero.play':'Play Duel the Myst','hero.see':'See the whole hand',
-  'pin.tag':'Pinned · new run','pin.free':'Free · in browser','pin.cta':'Play now','pin.line':'A tactical card roguelike where your General absorbs its own minions.','pin.s1':'cards','pin.s2':'classes','pin.s3':'languages',
-  'hand.kicker':'Opening hand','hand.title':'Pick a card.','hand.lede':'Each card plays the project live in a window on this page. Games load in a few seconds; client data stays private, so those come as videos.',
-  'f.all':'All','f.game':'Games','f.web':'Websites','f.app':'Apps','f.toy':'Creative tools',
-  'bench.kicker':'The bench','bench.title':'More craftsman than artist.',
-  'bench.p1':'Self-taught developer, trained in a work-study web program, now shipping apps <strong>alone, end to end</strong>: the idea, the code, the design, the deploy, the guide for the client.',
-  'bench.p2':'My edge is <strong>putting AI to work without losing control of it</strong>: pipelines that run on the machine, multi-agent orchestration, LLM APIs with the cost announced before and measured after.',
-  'bench.p3':'Off the clock I draw, take games apart to learn how they’re built, and play fighting games far too seriously.',
+ en:{'nav.work':'Work','nav.tools':'Tools','nav.contact':'Contact',
+  'hero.h1a':'Built it.','hero.h1b':'Now try it.',
+  'hero.lede':'Developer and AI integrator in Toulouse. About twenty apps shipped, several <strong>in production with clients</strong>. Open a category below: every project runs live or on video, right on this page.',
+  'hero.browse':'Browse the work',
+  'work.kicker':'Work','work.title':'Pick a category.','work.hint':'Click a column to unfold it. Click a project to open it.',
+  'cat.game':'Games','cat.web':'Websites','cat.app':'Apps','cat.toy':'Creative tools','cat.mod':'Modding',
+  'tools.kicker':'Tools','tools.title':'What I build with.',
   'sk.ai':'AI pipelines','sk.llm':'LLM & agents','sk.vision':'Vision','sk.games':'Games & 3D',
-  'c.kicker':'Your turn','c.title':'Got a project in mind?','c.mail':'Write to me',
+  'c.kicker':'Contact','c.title':'Got a project in mind?','c.mail':'Write to me',
   'foot.a':'Tidiane Sow · Toulouse · Available remote','foot.b':'Demos open the live projects. Duel the Myst reuses Duelyst’s art as a fan project.',
-  live:'Live',video:'Video',shots:'Screens',open:'Open in a new tab',playLive:'Play live',watch:'Watch',loading:'Dealing the card…',client:'Client',featured:'Featured',hint:'Esc to close'},
- fr:{'nav.hand':'La main','nav.bench':'L’établi','nav.contact':'Contact',
-  'hero.kicker':'Développeur & intégrateur IA · Toulouse','hero.h1a':'C’est construit.','hero.h1b':'À toi de jouer.',
-  'hero.lede':'Une vingtaine d’applis livrées, dont plusieurs <strong>en production chez des clients</strong>. Chaque carte de cette page ouvre le vrai projet : un jeu auquel jouer, un site à parcourir, une appli à tripoter.',
-  'hero.play':'Jouer à Duel the Myst','hero.see':'Voir toute la main',
-  'pin.tag':'Épinglé · nouvelle run','pin.free':'Gratuit · navigateur','pin.cta':'Jouer','pin.line':'Un roguelike tactique à cartes où ton Général absorbe ses propres serviteurs.','pin.s1':'cartes','pin.s2':'classes','pin.s3':'langues',
-  'hand.kicker':'Main de départ','hand.title':'Tire une carte.','hand.lede':'Chaque carte lance le projet en direct dans une fenêtre, sur cette page. Les jeux chargent en quelques secondes ; les données clients restent privées, donc celles-là sont en vidéo.',
-  'f.all':'Tout','f.game':'Jeux','f.web':'Sites web','f.app':'Applis','f.toy':'Jouets créatifs',
-  'bench.kicker':'L’établi','bench.title':'Plus artisan qu’artiste.',
-  'bench.p1':'Développeur autodidacte, formé en alternance web, je livre aujourd’hui des applis <strong>seul, de bout en bout</strong> : l’idée, le code, le design, la mise en ligne, le guide pour le client.',
-  'bench.p2':'Ma force, c’est de <strong>faire travailler l’IA sans en perdre le contrôle</strong> : des pipelines qui tournent sur la machine, de l’orchestration multi-agents, des API de LLM au coût annoncé avant et mesuré après.',
-  'bench.p3':'Hors du code, je dessine, je démonte des jeux pour comprendre comment ils sont faits, et je prends les jeux de combat beaucoup trop au sérieux.',
+  live:'Try it',video:'Video',shots:'Screens',open:'Open in a new tab',workshop:'Steam Workshop',watch:'Watch',view:'Screens',loading:'Loading the project…',client:'Client',hint:'Esc to close',close:'Close',projects:'projects',project:'project'},
+ fr:{'nav.work':'Projets','nav.tools':'Outils','nav.contact':'Contact',
+  'hero.h1a':'C’est construit.','hero.h1b':'À toi d’essayer.',
+  'hero.lede':'Développeur et intégrateur IA à Toulouse. Une vingtaine d’applis livrées, dont plusieurs <strong>en production chez des clients</strong>. Ouvre une catégorie plus bas : chaque projet tourne en direct ou en vidéo, sur cette page.',
+  'hero.browse':'Voir les projets',
+  'work.kicker':'Projets','work.title':'Choisis une catégorie.','work.hint':'Clique une colonne pour la déplier, puis un projet pour l’ouvrir.',
+  'cat.game':'Jeux','cat.web':'Sites web','cat.app':'Applis','cat.toy':'Outils créatifs','cat.mod':'Modding',
+  'tools.kicker':'Outils','tools.title':'Avec quoi je construis.',
   'sk.ai':'Pipelines IA','sk.llm':'LLM & agents','sk.vision':'Vision','sk.games':'Jeu & 3D',
-  'c.kicker':'À toi','c.title':'Un projet en tête ?','c.mail':'M’écrire',
+  'c.kicker':'Contact','c.title':'Un projet en tête ?','c.mail':'M’écrire',
   'foot.a':'Tidiane Sow · Toulouse · Disponible en télétravail','foot.b':'Les démos ouvrent les projets en ligne. Duel the Myst reprend les illustrations de Duelyst, en projet de fan.',
-  live:'En direct',video:'Vidéo',shots:'Écrans',open:'Ouvrir dans un onglet',playLive:'Lancer',watch:'Regarder',loading:'On distribue la carte…',client:'Client',featured:'À la une',hint:'Échap pour fermer'}
+  live:'Tester',video:'Vidéo',shots:'Écrans',open:'Ouvrir dans un onglet',workshop:'Workshop Steam',watch:'Vidéo',view:'Écrans',loading:'Chargement du projet…',client:'Client',hint:'Échap pour fermer',close:'Fermer',projects:'projets',project:'projet'}
 };
 let lang = localStorage.getItem('lang') || 'en';
 const t = k => T[lang][k] ?? T.en[k] ?? k;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 
-/* ---------- backdrop mosaic ---------- */
+/* backdrop mosaic */
 const bd = document.querySelector('.backdrop');
 [...P, ...P].slice(0, 16).forEach(p => { const i = new Image(); i.src = p.poster; i.alt = ''; i.loading = 'lazy'; bd.append(i); });
 
-/* ---------- render the hand ---------- */
-const grid = document.getElementById('handGrid');
-function renderHand() {
-  grid.innerHTML = '';
-  P.forEach(p => {
-    const L = p[lang];
-    const el = document.createElement('article');
-    el.className = 'card' + (p.featured ? ' featured' : '');
-    el.dataset.cat = p.cat; el.dataset.id = p.id; el.tabIndex = 0;
-    el.setAttribute('role', 'button');
-    el.setAttribute('aria-label', `${p.title}: ${L.line}`);
-    el.style.setProperty('--c', CAT[p.cat]);
-    const acts = [p.live ? `<span class="go">▶ ${t('playLive')}</span>` : '', p.video ? `<span>${t('watch')}</span>` : ''].join('');
-    el.innerHTML = `<div class="sheen"></div>
-      <div class="art"><img src="${p.poster}" alt="" loading="lazy" decoding="async">
-        ${p.video ? `<video muted loop playsinline preload="none" src="${p.video}"></video>` : ''}
-        <span class="cost"><i></i>${t('f.' + p.cat).replace(/s$/, '')}</span>
-        ${p.featured ? `<span class="badge">${t('featured')}</span>` : p.client ? `<span class="badge client">${t('client')}</span>` : ''}
-      </div>
-      <div class="body"><span class="typeline">${L.type}</span><h3>${p.title}</h3><p>${L.line}</p>${p.featured ? `<p class="more">${L.body}</p>` : ''}<div class="acts">${acts}</div></div>`;
-    grid.append(el);
+/* ---------- the shelf ---------- */
+const shelf = document.getElementById('shelf');
+let openCat = null;
+function renderShelf() {
+  shelf.innerHTML = CATS.map(c => {
+    const ps = P.filter(p => p.cat === c.id), n = ps.length;
+    const cnt = `${String(n).padStart(2, '0')} ${n > 1 ? t('projects') : t('project')}`;
+    return `<div class="cat" data-cat="${c.id}" style="--c:${c.c}">
+      <div class="peek" aria-hidden="true">${ps.slice(0, 3).map(p => `<img src="${p.poster}" alt="" loading="lazy" decoding="async">`).join('')}</div>
+      <button class="tab" type="button" aria-expanded="false" aria-controls="in-${c.id}">
+        <span class="count">${cnt}</span>
+        <div><div class="name">${t('cat.' + c.id)}</div><ul>${ps.map(p => `<li>${p.title}</li>`).join('')}</ul></div>
+      </button>
+      <div class="inside" id="in-${c.id}" role="region" aria-label="${t('cat.' + c.id)}">
+        <div class="top"><h3>${t('cat.' + c.id)}</h3><span class="count">${cnt}</span><button class="x" type="button" data-fold aria-label="${t('close')}">&times;</button></div>
+        <div class="row">${ps.map(projHTML).join('')}</div>
+      </div></div>`;
+  }).join('');
+  if (openCat) unfold(openCat, false);
+}
+function projHTML(p) {
+  const L = p[lang];
+  const acts = [p.video && `<span class="go">▶ ${t('watch')}</span>`, p.live && `<span class="${p.video ? '' : 'go'}">${t('live')}</span>`,
+    !p.video && !p.live && p.shots && `<span class="go">${t('view')}</span>`].filter(Boolean).join('');
+  return `<button class="proj" type="button" data-id="${p.id}">
+    <div class="art"><img src="${p.poster}" alt="" loading="lazy" decoding="async">
+      ${p.video ? `<video muted loop playsinline preload="none" src="${p.video}"></video>` : ''}
+      ${p.client ? `<span class="badge">${t('client')}</span>` : ''}</div>
+    <div class="body"><span class="typeline">${L.type}</span><h4>${p.title}</h4><p>${L.line}</p>
+      <div class="stack">${p.stack.map(s => `<span>${s}</span>`).join('')}</div><div class="acts">${acts}</div></div></button>`;
+}
+function unfold(id, animate = true) {
+  openCat = id;
+  shelf.classList.toggle('has-open', !!id);
+  shelf.querySelectorAll('.cat').forEach(c => {
+    const on = c.dataset.cat === id;
+    c.classList.toggle('open', on);
+    c.querySelector('.tab').setAttribute('aria-expanded', on);
   });
-  applyFilter(currentFilter, false);
+  if (!id || !animate || calm) return;
+  const cat = shelf.querySelector(`.cat[data-cat="${id}"]`);
+  cat.querySelector('.row').scrollLeft = 0;
+  cat.querySelectorAll('.proj').forEach((el, i) => el.animate(
+    [{ opacity: 0, transform: 'translateX(40px)' }, { opacity: 1, transform: 'none' }],
+    { duration: 600, delay: 220 + i * 80, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+  const r = shelf.getBoundingClientRect();
+  if (r.top < 60 || r.bottom > innerHeight) shelf.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
 }
-
-/* tilt + sheen, like holding a card */
-const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-grid.addEventListener('pointermove', e => {
-  const c = e.target.closest('.card'); if (!c || !fine) return;
-  const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-  c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
-  if (!calm) c.style.transform = `rotateY(${(x - .5) * 7}deg) rotateX(${(.5 - y) * 7}deg) translateZ(6px)`;
+shelf.addEventListener('click', e => {
+  if (e.target.closest('[data-fold]')) { unfold(null); return; }
+  const tab = e.target.closest('.tab');
+  if (tab) { const id = tab.closest('.cat').dataset.cat; unfold(openCat === id ? null : id); return; }
+  const pr = e.target.closest('.proj');
+  if (pr) openPlay(pr.dataset.id, pr.querySelector('.art'));
 });
-grid.addEventListener('pointerover', e => {
-  const c = e.target.closest('.card'); if (!c || !fine) return;
-  const v = c.querySelector('video'); if (v) { v.play().then(() => c.classList.add('vid-on')).catch(() => {}); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && openCat && !dlg.open) unfold(null); });
+/* the video plays on hover, inside the project tile */
+shelf.addEventListener('pointerover', e => {
+  const pr = e.target.closest('.proj'); if (!pr || !fine || calm) return;
+  const v = pr.querySelector('video'); if (v) v.play().then(() => pr.classList.add('vid-on')).catch(() => {});
 });
-grid.addEventListener('pointerout', e => {
-  const c = e.target.closest('.card'); if (!c || c.contains(e.relatedTarget)) return;
-  c.style.transform = ''; c.classList.remove('vid-on'); const v = c.querySelector('video'); if (v) v.pause();
+shelf.addEventListener('pointerout', e => {
+  const pr = e.target.closest('.proj'); if (!pr || pr.contains(e.relatedTarget)) return;
+  pr.classList.remove('vid-on'); const v = pr.querySelector('video'); if (v) v.pause();
 });
-grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openPlay(c.dataset.id, c.querySelector('.art')); });
-grid.addEventListener('keydown', e => { const c = e.target.closest('.card'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openPlay(c.dataset.id, c.querySelector('.art')); } });
+/* a vertical wheel scrolls the open row sideways */
+shelf.addEventListener('wheel', e => {
+  const row = e.target.closest('.cat.open .row'); if (!row || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  const max = row.scrollWidth - row.clientWidth; if (max <= 0) return;
+  const next = row.scrollLeft + e.deltaY;
+  if ((e.deltaY < 0 && row.scrollLeft <= 0) || (e.deltaY > 0 && row.scrollLeft >= max - 1)) return;
+  e.preventDefault(); row.scrollLeft = next;
+}, { passive: false });
 
-/* ---------- deal: the hand fans out from one point into the grid (FLIP) ---------- */
-function deal(cards, fromFan) {
-  if (calm) return;
-  const box = grid.getBoundingClientRect();
-  const firsts = new Map(cards.map(c => [c, c.getBoundingClientRect()]));
-  cards.forEach((c, i) => {
-    const r = c.getBoundingClientRect();
-    let from;
-    if (fromFan) {
-      const n = cards.length, k = i - (n - 1) / 2;
-      const cx = box.left + box.width / 2 - (r.left + r.width / 2) + k * 34;
-      const cy = box.top + Math.min(box.height, innerHeight) * .35 - (r.top + r.height / 2) + Math.abs(k) * 10;
-      from = `translate(${cx}px,${cy}px) rotate(${k * 5}deg) scale(.6)`;
-    } else {
-      const f = c._prev; if (!f) return;
-      from = `translate(${f.left - r.left}px,${f.top - r.top}px) scale(${f.width / r.width},${f.height / r.height})`;
-    }
-    c.animate([{ transform: from, opacity: fromFan ? 0 : 1 }, { transform: 'none', opacity: 1 }],
-      { duration: fromFan ? 900 : 500, delay: fromFan ? 140 + i * 70 : 0, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
-  });
-}
-let currentFilter = 'all';
-function applyFilter(f, animate = true) {
-  currentFilter = f;
-  const cards = [...grid.children];
-  cards.forEach(c => c._prev = c.hidden ? null : c.getBoundingClientRect());
-  cards.forEach(c => c.hidden = !(f === 'all' || c.dataset.cat === f));
-  cards.forEach(c => c.classList.toggle('featured', f === 'all' && !!P.find(p => p.id === c.dataset.id).featured));
-  document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === f));
-  if (animate) {
-    const shown = cards.filter(c => !c.hidden);
-    const fresh = shown.filter(c => !c._prev);
-    deal(shown.filter(c => c._prev), false);
-    fresh.forEach((c, i) => !calm && c.animate([{ opacity: 0, transform: 'translateY(20px) rotate(-3deg)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: i * 60, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
-  }
-}
-document.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
-
-/* ---------- play window ---------- */
+/* ---------- project window ---------- */
 const dlg = document.getElementById('play'), scr = document.getElementById('pScreen'), tabs = document.getElementById('pTabs');
 let cur = null;
 function openPlay(id, fromEl) {
   const p = P.find(x => x.id === id); if (!p) return;
   cur = p; fillInfo(p);
-  const modes = [p.live && 'live', p.video && 'video', p.shots && 'shots'].filter(Boolean);
+  const modes = [p.video && 'video', p.live && 'live', p.shots && 'shots'].filter(Boolean);
   tabs.innerHTML = modes.map(m => `<button role="tab" type="button" data-mode="${m}">${t(m)}</button>`).join('') + `<span class="hint mono">${t('hint')}</span>`;
   const show = () => { dlg.showModal(); setMode(modes[0]); };
   if (document.startViewTransition && fromEl && !calm) {
@@ -535,14 +534,16 @@ function fillInfo(p) {
   document.getElementById('pBody').textContent = L.body;
   const n = document.getElementById('pNote'); n.hidden = !L.note; n.textContent = L.note || '';
   document.getElementById('pStack').innerHTML = p.stack.map(s => `<span>${s}</span>`).join('');
-  document.getElementById('pActs').innerHTML = p.live ? `<a class="pill hot" href="${p.live}" target="_blank" rel="noopener">${t('open')} ↗</a>` : '';
+  const url = p.live || p.link;
+  document.getElementById('pActs').innerHTML = url ? `<a class="pill hot" href="${url}" target="_blank" rel="noopener">${p.link ? t('workshop') : t('open')} ↗</a>` : '';
+  tabs.querySelectorAll('[data-mode]').forEach(b => b.textContent = t(b.dataset.mode));
 }
 function setMode(m) {
   tabs.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.mode === m));
   const p = cur; scr.className = 'screen' + (p.dark ? ' dark' : ''); scr.innerHTML = '';
   if (m === 'live') {
     const f = document.createElement('iframe');
-    f.src = p.live; f.title = p.title + ' live demo';
+    f.src = p.live; f.title = p.title;
     f.allow = 'autoplay; fullscreen; gamepad; clipboard-write; camera; microphone';
     f.setAttribute('allowfullscreen', '');
     const ld = document.createElement('div'); ld.className = 'loader mono'; ld.textContent = t('loading');
@@ -555,43 +556,32 @@ function setMode(m) {
     scr.append(v);
   } else {
     const s = document.createElement('div'); s.className = 'shots';
-    p.shots.forEach(src => { const i = new Image(); i.src = src; i.alt = p.title + ' screen'; s.append(i); });
+    p.shots.forEach(src => { const i = new Image(); i.src = src; i.alt = p.title; s.append(i); });
     scr.append(s);
   }
 }
 tabs.addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
-function closePlay() { dlg.close(); }
 dlg.addEventListener('close', () => { scr.innerHTML = ''; cur = null; });   // stops the game, the music and the video
-document.getElementById('pClose').addEventListener('click', closePlay);
-dlg.addEventListener('click', e => { if (e.target === dlg) closePlay(); });
-document.querySelectorAll('[data-open]').forEach(el => {
-  const go = () => openPlay(el.dataset.open, el.tagName === 'FIGURE' ? el : null);
-  el.addEventListener('click', go);
-  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-});
+document.getElementById('pClose').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
 /* ---------- language ---------- */
 function setLang(l) {
   lang = l; localStorage.setItem('lang', l); document.documentElement.lang = l;
   document.querySelectorAll('[data-t]').forEach(el => { const v = t(el.dataset.t); el.hasAttribute('data-html') ? el.innerHTML = v : el.textContent = v; });
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
-  const keep = grid.classList.contains('waiting');
-  renderHand(); if (keep) grid.classList.add('waiting');
+  renderShelf();
   if (cur) fillInfo(cur);
 }
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
 /* ---------- reveal on scroll ---------- */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  if (e.target === grid) { grid.classList.remove('waiting'); deal([...grid.children].filter(c => !c.hidden), true); }
-  else e.target.classList.add('in');
-  io.unobserve(e.target);
-}), { threshold: .12 });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
 setLang(lang);
 document.querySelectorAll('.rise').forEach(el => io.observe(el));
-io.observe(grid);
-if (new URLSearchParams(location.search).has('capture')) { grid.classList.remove('waiting'); document.querySelectorAll('.rise').forEach(el => el.classList.add('in')); }
+const q = new URLSearchParams(location.search);
+if (q.has('capture')) document.querySelectorAll('.rise').forEach(el => el.classList.add('in'));
+if (q.get('open')) unfold(q.get('open'), false);
 </script>
 </body>
 </html>
