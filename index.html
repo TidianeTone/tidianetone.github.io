@@ -86,7 +86,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lead{font-size:clamp(17px,1.15vw,20px);line-height:1.36;font-weight:520;letter-spacing:-.01em;max-width:36em;text-wrap:pretty}
 .outils{display:flex;align-items:center;gap:8px}
 .texte{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);padding:18px var(--edge) 13vh}
-.texte figure{grid-column:1/-1}.texte figure img{width:auto;max-width:100%;height:auto;border-radius:8px}.texte figcaption{margin-top:12px}
+.table{grid-column:1/-1;position:relative;--h:clamp(190px,34svh,330px)}.table figcaption{margin-top:12px}
+.vue{position:relative;width:calc(var(--h)*16/9);height:var(--h);border-radius:10px;overflow:hidden;background:#000;margin-bottom:14px;will-change:transform}
+.vue video{width:100%;height:100%;object-fit:cover}
+.vue span{position:absolute;left:10px;bottom:9px;padding:2px 9px;border-radius:99px;background:rgb(0 0 0/.66);color:#fff;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.bandeau{position:relative;overflow:hidden;border-radius:8px;cursor:crosshair}
+.zoom{position:relative;transition:transform .5s var(--ease)}.zoom img{width:100%;height:auto}
+.zoom i,.zoom b{position:absolute;pointer-events:none}
+.zoom i{top:10%;height:24%;border-radius:2px;box-shadow:0 0 0 2px var(--accent),0 0 0 4px rgb(0 0 0/.5)}
+.zoom b{top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);box-shadow:0 0 0 1px rgb(0 0 0/.45)}
+.bandeau input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:crosshair}.bandeau:has(:focus-visible){outline:2px solid var(--accent);outline-offset:4px}
+.invite{position:absolute;right:0;top:0;height:var(--h);display:flex;align-items:end;justify-content:end;max-width:15em;text-align:right;font-size:clamp(20px,1.9vw,30px);font-weight:600;line-height:1.16;letter-spacing:-.02em;color:var(--accent);transition:opacity .5s;text-wrap:balance;pointer-events:none}
+.table.joue .invite{opacity:0}
 .body{font-size:18px;color:color-mix(in oklab,var(--ink) 88%,var(--ground));max-width:40em;text-wrap:pretty}
 .note,.stack{color:var(--soft);font-size:15px;line-height:1.5}.note+.stack{margin-top:10px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:99px;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:1px solid var(--line);transition:background .3s,color .3s,border-color .3s}
@@ -230,7 +241,7 @@ dialog .close svg{width:16px;height:16px}
   .duo{display:block;min-height:0;padding:calc(var(--bar) + 8px) 20px 11vh}.piece+.duo{padding-top:8px}
   .duo .cadre{height:auto;width:min(100%,330px);margin:0 auto 26px}
   .droite{gap:6px}.droite .lang{margin-left:6px;gap:10px}
-  .cv{grid-template-columns:minmax(0,1fr);padding:calc(var(--bar) + 6px) 12px 9vh}.cote{flex-wrap:wrap;padding:0 8px}.texte figure{margin-top:26px}.texte figure>div{margin:0 -20px;padding:0 20px;overflow-x:auto}.texte figure img{max-width:none;height:230px}
+  .cv{grid-template-columns:minmax(0,1fr);padding:calc(var(--bar) + 6px) 12px 9vh}.cote{flex-wrap:wrap;padding:0 8px}.table{--h:calc((100vw - 40px)*.5625);margin-top:26px}.bandeau{overflow-x:auto;scrollbar-width:none;margin:0 -20px;border-radius:0}.zoom{width:max-content;margin:0 50vw}.zoom img{max-width:none;width:auto;height:190px}.zoom b,.bandeau input{display:none}.table::after{content:"";position:absolute;left:50%;top:calc(var(--h) + 14px);width:2px;height:190px;margin-left:-1px;background:var(--ink);box-shadow:0 0 0 1px rgb(0 0 0/.45);pointer-events:none}.invite{position:static;height:auto;max-width:none;justify-content:center;text-align:center;font-size:17px;margin-top:12px}
   .feuille{--z:1.3;width:auto}.page article>div:first-child{padding-right:20px}.page{width:auto}.page header{grid-template-columns:minmax(0,1fr) 84px!important;gap:14px!important;padding:16px!important}.page header img{width:84px!important;height:104px!important}
   .page header>div>p,.page header>div>div:last-child{width:calc(100% + 98px)}.page header>div>div:last-child{grid-template-columns:1fr!important}
   #corps{grid-template-columns:minmax(0,1fr)!important;gap:22px!important;padding:16px 16px 6px!important}#corps>div:last-child{order:-1}#corps span{white-space:normal!important}
@@ -483,7 +494,7 @@ const T = {
  en:{contact:'Write to me',
   intro:'I’m a developer and AI integrator in Toulouse. I build websites, apps and games, and wire AI into them where it helps.',suite:'Next',
   game:'Games',web:'Websites',app:'Apps',toy:'Creative tools',mod:'Modding',
-  son:'Sound',vol:'Volume',stop:'Pause videos',go:'Play videos',plein:'Full screen',docs:'Docs (in French)',live:'Try it',shots:'Screens',open:'Open in a new tab',workshop:'Steam Workshop',close:'Close',
+  son:'Sound',vol:'Volume',stop:'Pause videos',go:'Play videos',plein:'Full screen',docs:'Docs (in French)', table:'Browse the edit, in seconds', survole:'Run your mouse over the timeline: every block is a shot. Click to play the film from there.', glisse:'Slide the timeline with your finger: every block is a shot.', plan:'Shot',live:'Try it',shots:'Screens',open:'Open in a new tab',workshop:'Steam Workshop',close:'Close',
   voir:'See my', nom:'Name', mail:'Email, so I can reply', message:'Message', envoyer:'Send', envoi:'Sending…', recu:'Got it, thank you. I’ll reply by email.', rate:'It didn’t go through. Your message is still here: ', parmail:'send it by email instead',
   cv:'CV', cvmot:'Point at a project to see it move. Click to go there.', cvtouche:'Tap a project to go there.', pdf:'Download the PDF', yt:'YouTube',
   about:'Game design, web design, illustration, editing, and a drive to follow my curiosity: I draw on all of it to orchestrate projects around a clear vision.',
@@ -494,7 +505,7 @@ const T = {
   game:'Jeux',web:'Sites web',app:'Applis',toy:'Outils créatifs',mod:'Modding',
   son:'Son',vol:'Volume',stop:'Mettre les vidéos en pause',go:'Relancer les vidéos',plein:'Plein écran',live:'Tester',shots:'Écrans',open:'Ouvrir dans un onglet',workshop:'Workshop Steam',close:'Fermer',
   voir:'Voir mon', nom:'Nom', mail:'E‑mail, pour la réponse', message:'Message', envoyer:'Envoyer', envoi:'Envoi…', recu:'Bien reçu, merci. Je réponds par e‑mail.', rate:'Le message n’est pas parti, mais il est toujours là : ', parmail:'l’envoyer par e‑mail',
-  cv:'CV', cvmot:'Survole un projet pour le voir bouger. Clique pour y aller.', cvtouche:'Touche un projet pour y aller.', pdf:'Télécharger le PDF', yt:'YouTube', docs:'Documentation',
+  cv:'CV', cvmot:'Survole un projet pour le voir bouger. Clique pour y aller.', cvtouche:'Touche un projet pour y aller.', pdf:'Télécharger le PDF', yt:'YouTube', docs:'Documentation', table:'Parcourir le montage, en secondes', survole:'Passe ta souris sur la table : chaque bloc est un plan. Clique pour lancer le film à cet endroit.', glisse:'Fais glisser la table du doigt : chaque bloc est un plan.', plan:'Plan',
   about:'Le game design, le web design, l’illustration, le montage et l’envie de poursuivre ma curiosité : je m’en sers pour orchestrer des projets autour d’une vision définie.',
   outils:'Ce qui fait tourner ces projets',end:'Un projet en tête ?',foot:'Disponible en télétravail. Duel the Myst et Entropie reprennent les illustrations de Duelyst, en projets de fan.',
   tools:[['Pipelines IA','faster-whisper, Demucs, NLLB-200, PyTorch, Ollama, ffmpeg'],['LLM et agents','API Claude, API DeepSeek, Claude Code'],['Vision','MediaPipe, OpenCV, webcam en direct, OCR'],['Backend','Python, FastAPI, Node.js, VPS Linux'],['Frontend','JavaScript, three.js, PWA hors ligne'],['Jeu et 3D','Godot 4, Blender scripté en Python, Photoshop, Clip Studio Paint']]}
@@ -519,7 +530,7 @@ function piece(p) {
   const bas = `${L.note ? `<p class="note">${L.note}</p>` : ''}${p.stack.length ? `<p class="stack">${p.stack.join(', ')}</p>` : ''}`, halo = '<canvas class="halo" width="32" height="18"></canvas>';
   if (p.ecran) return `<article class="piece duo" id="${p.id}" style="--r:.5625"><div class="cadre">${halo}<div class="tel vid">${film(p, p.vposter)}</div></div><div>${tete}${lead}<div class="bas"><button class="ecran" type="button" data-play="${p.id}" data-mode="live" aria-label="${t('live')}, ${p.title}"><img src="${p.ecran[lang]}" alt="" loading="lazy"></button><div><p class="body">${L.body}</p>${bas}</div></div>${outils}</div></article>`;
   const vues = p.video ? film(p, p.poster) : (p.shots || [p.poster]).map((s, k) => `<img class="shot${k ? '' : ' on'}" src="${s}" alt="" loading="lazy">`).join('');
-  return `<article class="piece" id="${p.id}" style="--r:${p.r || 16 / 9}"><div class="cadre">${halo}<div class="media vid${p.video && !MUETS.includes(p.id) ? ' entend' : ''}">${vues}</div></div><div class="bande"><div>${tete}</div>${lead}${outils}</div><div class="texte"><p class="body">${L.body}</p><div>${bas}</div>${L.table ? `<figure><div tabindex="0"><img src="media/${p.id}-table.webp" width="1966" height="541" alt="" loading="lazy"></div><figcaption class="note">${L.table}</figcaption></figure>` : ''}</div></article>`;
+  return `<article class="piece" id="${p.id}" style="--r:${p.r || 16 / 9}"><div class="cadre">${halo}<div class="media vid${p.video && !MUETS.includes(p.id) ? ' entend' : ''}">${vues}</div></div><div class="bande"><div>${tete}</div>${lead}${outils}</div><div class="texte"><p class="body">${L.body}</p><div>${bas}</div>${L.table ? `<figure class="table"><div class="vue"><video muted playsinline preload="none" poster="${p.poster}" data-src="media/${p.id}-plans.mp4"></video><span></span></div><div class="bandeau"><div class="zoom"><img src="media/${p.id}-table.webp" width="1966" height="541" alt="" draggable="false"><i></i><b></b></div><input type="range" min="1.2" max="43.4" step="0.1" value="1.2" aria-label="${t('table')}"></div><p class="invite">${t(petit ? 'glisse' : 'survole')}</p><figcaption class="note">${L.table}</figcaption></figure>` : ''}</div></article>`;
 }
 const fin = () => `<div class="end"><h2 class="wide">${t('end')}</h2><div class="acts"><a class="btn main" href="#ecrire">${t('contact')}</a><a class="btn" href="#cv">${t('voir')} CV</a><a class="btn" href="https://github.com/TidianeTone" target="_blank" rel="noopener">GitHub</a></div></div><footer class="pied">${t('foot')}</footer>`;
 const liens = c => de(c).map(p => `<a href="#${p.id}">${p.title}</a>`).join('');
@@ -540,7 +551,7 @@ function render() {
   $('.cvb').toggleAttribute('aria-current', vue === 'cv'); $('.cvb').setAttribute('aria-label', t('voir') + ' CV'); $('.ecrire').setAttribute('aria-label', t('contact')); $('#mot .close').setAttribute('aria-label', t('close'));
   $('#main').innerHTML = vue === 'cv' ? cv() : vue ? categorie(vue) : accueil();
   vue === 'cv' ? habille() : vue ? allume(de(vue)[0].id) : montre(actif);
-  observe(); etat();
+  observe(); etat(); tableau();
   if (petit && vue && vue !== 'cv') { const a = $('.cats [aria-current]'); a.parentElement.scrollLeft = a.offsetLeft - 20; }
 }
 
@@ -628,6 +639,39 @@ $('#main').addEventListener('click', e => { const a = surCV(e.target); if (a && 
 /* the film lights the room: a 32 pixel copy of it, blurred, spills around the frame */
 setInterval(() => tous('.piece').forEach(e => { if (!e.mid) return; const m = e.querySelector('.vid'), v = m.querySelector('video.vit'), i = v || m.querySelector('.shot.on'), g = e.querySelector('.halo').getContext('2d');
   if (v ? v.readyState < 2 : !i.naturalWidth) return; g.globalAlpha = e.neuf === 0 ? .22 : 1; e.neuf = 0; g.drawImage(i, 0, 0, 32, 18); }), 90);
+
+/* my edit, playable: the picture of the timeline is linear, so a pixel is an instant of the film.
+   x = DEBUT + PAS * seconds, on an image 1966 wide; COUPES are the starts of the 57 shots, read in the Vegas project */
+const PAS = 46.23, DEBUT = -54.02, LARG = 1966, FIN = 43.44, COUPES = [0,.73,1.464,2.198,2.866,3.466,4.334,4.667,5.535,6.469,7.17,7.837,8.438,9.038,9.939,10.64,11.174,12.008,12.775,13.476,14.177,14.711,15.411,16.112,16.813,17.714,18.414,19.115,19.816,20.35,21.084,22.118,22.685,23.152,23.519,24.954,25.622,26.256,26.99,27.657,28.091,28.458,28.825,29.192,29.893,32.128,32.695,33.429,34.831,37.2,37.734,38.368,39.068,39.836,40.47,41.337,42.038];
+let oTable;
+function tableau() {
+  oTable?.disconnect(); const T = $('.table'); if (!T) return;
+  const v = T.querySelector('video'), B = T.querySelector('.bandeau'), Z = T.querySelector('.zoom'), cadre = Z.querySelector('i'), tete = Z.querySelector('b'), vue = T.querySelector('.vue'), no = vue.querySelector('span'), regle = T.querySelector('input');
+  const X = s => (DEBUT + PAS * s) / LARG, borne = s => Math.max(1.2, Math.min(FIN - .04, s)), plan = s => { let k = COUPES.length - 1; while (k && COUPES[k] > s + .004) k--; return k; };
+  let vu = false, main = false, t0 = 1.2, veut = null, repos, k = 0, fin = FIN;
+  const va = s => { t0 = s; if (!v.src) return; if (v.seeking) veut = s; else v.currentTime = s + .012; };   /* a hair inside the frame, never on its edge */
+  v.addEventListener('seeked', () => { if (veut !== null) { const s = veut; veut = null; v.currentTime = s + .012; } });
+  v.addEventListener('loadedmetadata', () => va(t0));
+  function montrePlan(s, deplace = true) {
+    k = plan(s); fin = COUPES[k + 1] ?? FIN; const a = Math.max(0, X(COUPES[k])), w = X(fin) - a, x = X(s);
+    cadre.style.left = a * 100 + '%'; cadre.style.width = w * 100 + '%'; tete.style.left = x * 100 + '%'; no.textContent = `${t('plan')} ${k + 1} / ${COUPES.length}`;
+    if (petit) { if (deplace) B.scrollLeft = x * Z.offsetWidth; }
+    else vue.style.transform = `translateX(${Math.max(0, Math.min(T.clientWidth - vue.offsetWidth, x * T.clientWidth - vue.offsetWidth / 2))}px)`;
+  }
+  /* resting on a shot plays it, in a loop; nobody around, the whole edit runs by itself, as an invitation */
+  const repose = () => { clearTimeout(repos); repos = setTimeout(() => { if (vu) v.play().catch(() => {}); }, 220); };
+  const prend = s => { main = true; T.classList.add('joue'); v.pause(); s = borne(s); const i = plan(s), f = COUPES[i + 1] ?? FIN; s = Math.min(s, f - .034); va(s); montrePlan(s, false); regle.value = s; repose(); };
+  const lache = () => { main = false; Z.style.transform = ''; clearTimeout(repos); if (vu && !held && !calm) v.play().catch(() => {}); else v.pause(); };
+  if (petit) B.addEventListener('scroll', () => { if (main) prend((B.scrollLeft / Z.offsetWidth * LARG - DEBUT) / PAS); });
+  if (petit) B.addEventListener('touchstart', () => { main = true; v.pause(); }, {passive: true});
+  const pointe = e => { const q = B.getBoundingClientRect(), x = Math.max(0, Math.min(1, (e.clientX - q.left) / q.width)); if (!calm) { Z.style.transformOrigin = `${x * 100}% 22%`; Z.style.transform = 'scale(1.9)'; } prend((x * LARG - DEBUT) / PAS); };   /* it grows around the pointer, so what is under it stays under it */
+  if (!petit) { B.addEventListener('pointermove', pointe); B.addEventListener('pointerleave', lache); regle.addEventListener('input', e => { if (!B.matches(':hover')) prend(+regle.value); }); regle.addEventListener('blur', () => { if (!B.matches(':hover')) lache(); }); }
+  const lance = () => { const f = T.closest('.piece').querySelector('.vid video'); if (!f.src) f.src = f.dataset.src; const s = t0; const pose = () => { f.currentTime = s; }; f.readyState ? pose() : f.addEventListener('loadedmetadata', pose, {once: true}); held = false; etat(); T.closest('.piece').scrollIntoView({behavior: calm ? 'instant' : 'smooth'}); };
+  B.addEventListener('click', lance); regle.addEventListener('keydown', e => { if (e.key === 'Enter') lance(); });
+  const bat = () => { if (!T.isConnected || !vu) return; if (!v.paused && !v.seeking) { let s = v.currentTime; if (main && s >= fin - .03) { s = COUPES[k] < 1.2 ? 1.2 : COUPES[k]; va(s); } else if (s >= FIN - .03) { s = 1.2; va(s); } else t0 = s; if (!main || !petit) montrePlan(main ? Math.min(s, fin - .01) : s, !main); } if (!main && held && !v.paused) v.pause(); requestAnimationFrame(bat); };
+  oTable = new IntersectionObserver(([e]) => { if (e.isIntersecting === vu) return; vu = e.isIntersecting; if (vu) { if (!v.src) v.src = v.dataset.src; montrePlan(t0); if (!main) lache(); requestAnimationFrame(bat); } else { v.pause(); if (petit) main = false; } }, {threshold: .25});
+  oTable.observe(T); montrePlan(t0);
+}
 
 /* sound, pause, full screen: one state for the whole page */
 function etat() {
