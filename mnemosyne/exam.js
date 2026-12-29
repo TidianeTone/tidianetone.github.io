@@ -1,0 +1,51 @@
+const written=[
+ ['Définis la mondialisation et explique si elle progresse de façon continue.','flux,échange|capitaux,biens|rupture,repli,crise,1930','La mondialisation intensifie les échanges de biens, de services, de capitaux et d’informations entre les économies. Les coûts de transport et les politiques commerciales modulent cette intégration. Le repli des années 1930 illustre la possibilité de ruptures.'],
+ ['Comment interpréter un indice de Gini de 0,232 ?','inégal,répartition|zéro,0|unité,1|compar','L’indice synthétise les inégalités de répartition d’une variable. Il va de 0 pour l’égalité parfaite à 1 pour la concentration maximale. 0,232 est relativement proche de zéro. Une comparaison exige une variable, une population et une méthode comparables. Ce chiffre ne donne pas le taux de pauvreté.'],
+ ['Explique les fonctions d’une monnaie internationale.','compte,prix|paiement,règlement,échange|réserve','Une monnaie internationale sert d’unité de compte pour facturer, de moyen de paiement pour régler les échanges et de réserve de valeur pour détenir des actifs. Un prix pétrolier en dollars illustre la première fonction, les réserves de change la troisième.'],
+ ['Pourquoi une hausse du PIB ne garantit-elle pas un plus grand bien-être ?','production,richesse|répartition,inégal|pollution,environnement','Le PIB mesure une production sur un territoire, sans préciser comment les revenus sont répartis. Une hausse peut bénéficier à peu de ménages. Une dépense de dépollution augmente la production mesurée, même si les dégâts dégradent le cadre de vie.'],
+ ['Comment un choc d’offre positif modifie-t-il l’équilibre ?','coût,productivité|offre|prix|quantité,volume','Une innovation réduit le coût unitaire et permet d’offrir davantage à chaque prix. À demande inchangée et décroissante, le prix d’équilibre diminue et la quantité échangée augmente.'],
+ ['Comment la banque centrale agit-elle sur la création monétaire ?','taux|crédit,prêt|dépôt,monnaie','Les prêts bancaires créent des dépôts. Une hausse des taux directeurs renchérit en général les conditions de financement, freine la demande de crédit et modère la création de monnaie. La transmission dépend aussi du risque et de la demande.'],
+ ['Présente une mesure protectionniste, son intérêt et ses limites.','douane,quota|production,industrie,emploi|prix,coût|riposte,représailles','Un droit de douane renchérit les produits importés. Il peut préserver temporairement une industrie naissante et ses emplois. Les consommateurs subissent des prix plus élevés et les exportateurs peuvent subir des représailles.'],
+ ['Distingue mobilité sociale et mobilité géographique.','position,catégorie,statut|résidence,déménag,lieu|exemple,ouvrier,cadre','La mobilité sociale désigne une variation de position sociale. Un enfant d’ouvriers devenu cadre connaît une mobilité intergénérationnelle ascendante. Un changement de résidence relève de la mobilité géographique et peut se faire à profession inchangée.'],
+ ['Explique le lien entre inflation et pouvoir d’achat.','prix|revenu,salaire|réel,achat','L’inflation est une hausse durable et générale des prix. Si le revenu nominal augmente moins vite que les prix, le revenu réel baisse. Avec un salaire inchangé, le ménage peut acheter moins de biens et de services.']
+]
+const dossier=[
+ ['Classe les facteurs de risque et les publics concernés en une page maximum.','facteur,cause|public,jeune,âge|document,source','Distingue les facteurs de comportement, les conditions de déplacement et les profils exposés. Appuie chaque partie sur des données du dossier en précisant année et champ.'],
+ ['Présente les leviers de lutte contre la mortalité routière en deux pages maximum.','prévention,sensibilisation|contrôle,sanction|infrastructure,aménagement,équipement','Regroupe les leviers par fonction. Relie chaque dispositif cité dans le dossier à un risque et à son public. Sépare prévention, contrôle et aménagement.'],
+ ['Propose des actions complémentaires pour sensibiliser les jeunes, en deux pages maximum.','jeune|action,atelier,formation|évalu,indicateur','Pars d’un risque documenté. Décris une action complémentaire, par exemple un atelier entre pairs, puis son organisme porteur, ses limites et un indicateur d’évaluation.']
+]
+const oralQ=['Présente ton parcours, tes compétences et tes motivations en cinq minutes maximum.','Pourquoi la DGFiP et pourquoi le métier de contrôleuse ?','Comment accompagnes-tu un usager en difficulté avec les démarches en ligne ?','Un collègue te propose de consulter le dossier d’une connaissance. Que fais-tu ?','Deux tâches urgentes se présentent au guichet. Comment fixes-tu tes priorités ?'].map(q=>[q,'exemple,situation|service,usager,mission|équipe,responsable,hiérarchie','Appuie-toi sur une situation précise. Explique tes choix, les limites de ton rôle, les personnes à mobiliser et le résultat recherché.'])
+let exam
+const examTypes=['Épreuve 1 · Dossier 2026','Épreuve 2 · Annale 2026','Épreuve 2 · Sujet inédit','Oral B · Contrôleur','Réponse courte']
+function mocks(){
+ page(`<h1>Concours B · Contrôleur</h1><p class="blurb">Les réponses sont sauvegardées sur cet appareil. Le temps continue si tu quittes la page. Pour les annales, ouvre le PDF avant de lancer le chrono.</p>${db.draft?`<div class="panel space"><h3>${examTypes[db.draft.type]} en cours</h3>${btn('Reprendre','resume()','primary')} ${btn('Abandonner',"if(confirm('Effacer la copie en cours ?')){delete db.draft;save();mocks()}")}</div>`:''}
+ <div class="two space">${examTypes.map((name,i)=>`<div class="panel">${label(['3 h · Coef. 4','2 h · Coef. 2','2 h · Coef. 2','25 min · Coef. 6','15 min · Entraînement'][i],'timer')}<h3 class="space">${name}</h3><p>${['Sécurité routière. Utilise le fonds documentaire et les consignes du PDF pour rédiger les trois réponses.','Reporte les 30 choix du PDF puis rédige les trois réponses de SES. Correction indicative du QCM.','30 questions originales tirées de tes matières et trois réponses courtes de SES.','Cinq minutes de présentation puis quatre mises en situation ou questions. Entraîne-toi à voix haute.','Une question de SES au hasard et une proposition de réponse commentée.'][i]}</p>${i<2?link(archives[2026][i?'SES':'Dossier'],'Ouvrir le sujet'):''}${btn('Commencer','begin('+i+')','mini','play')}</div>`).join('')}</div>
+ <h2 class="space">Mes copies</h2>${db.exams.map((e,i)=>tile('files',examTypes[e.type],new Date(e.start).toLocaleDateString('fr'),'report(db.exams['+i+'])')).join('')||'Tes dix dernières copies seront disponibles ici.'}`,3,true)
+}
+function shortPractice(){begin(4)}
+function begin(type){
+ if(db.draft){mocks();return}
+ let questions=type===1?[...'432212342334444242123432442224'].map((a,i)=>({q:'Question '+(i+1)+' du PDF',a,choices:['1','2','3','4']})):type===2?[1,2,3,4].flatMap(s=>shuffle(cards.filter(c=>c.s===s)).slice(0,s===4?6:8).map(variant).map(c=>({...c,choices:shuffle(c.choices)}))):[]
+ let start=Date.now()
+ db.draft={type,start,end:start+[180,120,120,25,15][type]*60000,questions,texts:[dossier,written.slice(0,3),shuffle(written.slice(3)).slice(0,3),oralQ,shuffle(written).slice(0,1)][type],answers:{},essays:{}};save();resume()
+}
+function resume(){
+ exam=db.draft;let e=exam,i=e.type
+ page(back('mocks()','Concours')+`<h2>${examTypes[i]}</h2>${i<2?link(archives[2026][i?'SES':'Dossier'],'Sujet officiel 2026'):''}<div class="spread timer"><b id="clock"></b>${btn('Terminer',"if(confirm('Rendre ta copie ?'))finish()",'primary mini')}</div>
+ ${e.questions.length?'<p>Une seule réponse. Une erreur est pénalisée au concours, une abstention vaut zéro. Ici, tu obtiens un décompte brut.</p>':''}
+ ${e.questions.map((c,k)=>`<div class="question"><b>${k+1}. ${esc(c.q)}</b><div class="row">${[...c.choices,'Abstention'].map((a,j)=>btn(esc(a),`mark(this,${k},${j})`,'mini '+((e.answers[k]??4)===j?'selected':''))).join('')}</div></div>`).join('')}
+ ${[1,2,4].includes(i)?'<p>Entraîne-toi à répondre en 20 lignes maximum par question sur papier, comme en 2026.</p>':''}
+ ${e.texts.map(([q],j)=>`<div class="question"><b>${j+1}. ${esc(q)}</b>${i===3?btn('Écouter','speak(exam.texts['+j+'][0])','mini','volume-2'):''}<textarea aria-label="Réponse ${j+1}" rows="${i===0?18:7}" maxlength="16000" oninput="exam.essays[${j}]=this.value;save()" placeholder="${i===3?'Notes personnelles':'Ta réponse'}">${esc(e.essays[j])}</textarea></div>`).join('')}`,3,true)
+ function tick(){let s=Math.ceil((e.end-Date.now())/1000);if(s<=0){finish();return}$('#clock').textContent=new Date(s*1000).toISOString().slice(11,19)+(i===3?' · '+(s>1200?'Présentation':'Entretien'):'')}
+ time=setInterval(tick,500);tick()
+}
+function mark(el,k,j){exam.answers[k]=j;save();for(let x of el.parentNode.children)x.classList.toggle('selected',x===el)}
+function finish(){if(!db.draft)return;db.exams.unshift(exam);db.exams.length=Math.min(10,db.exams.length);delete db.draft;save();report(exam)}
+function report(e){
+ exam=e
+ let ok=0,skip=0,html=e.questions.map((c,i)=>{let a=c.choices[e.answers[i]],good=c.a===a;if(good)ok++;if(!a)skip++;return `<p class="${good?'good':'muted'}">${i+1}. ${esc(c.q)} · ${esc(a||'Abstention')} ${good?'✓':'→ '+esc(c.a)}<br><small>${esc(c.why)}</small></p>`}).join('')
+ page(back('mocks()','Mes copies')+`<h1>Bilan de ta copie</h1>${html?`<div class="panel"><h3>${ok} justes · ${30-ok-skip} erreurs · ${skip} abstentions</h3>${bar(ok,30)}${e.type===1?'Clé indicative d’après Devenez fonctionnaire. Voir les liens QCM 2026 dans Annales.':''}<details><summary>Détail du QCM</summary>${html}</details></div>`:''}
+ <p>Les repères détectés par mots-clés sont indicatifs. Relis le fond et la structure, même si tous les mots sont présents.</p><div class="stack">${e.texts.map(([q,keys,model],i)=>{
+ let txt=e.essays[i]||'',missing=keys.split('|').filter(k=>!k.split(',').some(w=>norm(txt).includes(norm(w))))
+ return `<div class="panel"><h3>${esc(q)}</h3><div class="answer">${esc(txt||'Sans réponse')}</div><p>${missing.length?'À vérifier : '+esc(missing.map(k=>k.split(',')[0]).join(', ')):'Repères principaux détectés.'}</p><b>${e.type===0||e.type===3?'Piste de travail':'Proposition de réponse'}</b><p>${esc(model)}</p>${txt?btn('Deuxième lecture IA','reviewAI('+i+')','mini','sparkles'):''}<div id="ai${i}" style="white-space:pre-line"></div></div>`}).join('')}</div>`,3,true)
+}

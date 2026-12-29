@@ -1,0 +1,5 @@
+const name='mnemosyne-vitrine-1'
+const files=['jury.js','jury.css','questions.js','./','index.html','app.js','cours.js','plus.js','exam.js','fiches.js','oral.js','manip.js','intro.js','archives.js','icons.js','style.css','fraunces.woff2','nunito-sans.woff2','soir.svg','cat.svg','manifest.webmanifest','192.png','512.png','ocr.js','worker.min.js','fra.traineddata.gz','tesseract-core-lstm.wasm.js','pdf.mjs','pdf.worker.mjs']
+self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(files)).then(()=>self.skipWaiting())))
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mnemosyne-')&&k!==name).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
+self.addEventListener('fetch',e=>{let u=new URL(e.request.url);if(u.origin!==location.origin||e.request.method!=='GET')return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{if(res.status===200&&u.pathname.includes('/voix/')){let c=res.clone();caches.open(name).then(x=>x.put(e.request,c))}return res})))})
