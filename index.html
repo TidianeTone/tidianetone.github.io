@@ -62,7 +62,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .accueil h1{font-size:clamp(20px,1.7vw,27px);font-weight:520;line-height:1.34;letter-spacing:-.012em;max-width:25em;text-wrap:pretty;margin-bottom:clamp(26px,5svh,52px)}
 .rayons{list-style:none;padding:0}
 .rayons li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:32px}
-.rayon{font-size:clamp(40px,min(6vw,10.4svh),98px);line-height:1.08!important;text-decoration:none;color:color-mix(in oklab,var(--ink) 62%,var(--ground));transition:color .4s}
+.rayon{font-size:clamp(40px,min(6vw,9svh),98px);line-height:1.08!important;text-decoration:none;color:color-mix(in oklab,var(--ink) 62%,var(--ground));transition:color .4s}
 .rayons .on .rayon{color:var(--ink)}
 .rayons p{font-size:16px;line-height:1.5;max-width:27em;opacity:0;transition:opacity .4s;pointer-events:none}
 .rayons .on p{opacity:1;pointer-events:auto}
@@ -86,6 +86,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lead{font-size:clamp(17px,1.15vw,20px);line-height:1.36;font-weight:520;letter-spacing:-.01em;max-width:36em;text-wrap:pretty}
 .outils{display:flex;align-items:center;gap:8px}
 .texte{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);padding:18px var(--edge) 13vh}
+.texte.nu{padding-bottom:9vh}
+/* prototype: one picture per object, a click takes the drawing there */
+.frise{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,86px));justify-content:center;gap:5px;max-width:none}
+.frise button{aspect-ratio:1;border-radius:7px;background:var(--planche) calc(var(--k)/(var(--n) - 1)*100%) 0/calc(var(--n)*100%) 100%;opacity:.5;transition:opacity .3s,transform .4s var(--ease)}
+.frise button:hover{opacity:1;transform:translateY(-3px)}.frise button[aria-current]{opacity:1}
+.frise b{position:absolute;left:0;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:2px;background:var(--accent);pointer-events:none}
 .table{grid-column:1/-1;position:relative;--h:clamp(190px,34svh,330px)}.table figcaption{margin-top:12px}
 .vue{position:relative;width:calc(var(--h)*16/9);height:var(--h);border-radius:10px;overflow:hidden;background:#000;margin-bottom:14px;will-change:transform}
 .vue video{width:100%;height:100%;object-fit:cover}
@@ -96,8 +102,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .zoom i{top:10%;height:24%;border-radius:2px;box-shadow:0 0 0 2px var(--accent),0 0 0 4px rgb(0 0 0/.5)}
 .zoom b{top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);box-shadow:0 0 0 1px rgb(0 0 0/.45)}
 .bandeau input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:crosshair}.bandeau:has(:focus-visible){outline:2px solid var(--accent);outline-offset:4px}
-.invite{position:absolute;right:0;top:0;height:var(--h);display:flex;align-items:end;justify-content:end;max-width:15em;text-align:right;font-size:clamp(20px,1.9vw,30px);font-weight:600;line-height:1.16;letter-spacing:-.02em;color:var(--accent);transition:opacity .5s;text-wrap:balance;pointer-events:none}
-.table.joue .invite{opacity:0}
+.invite{margin-top:14px;font-size:17px;font-weight:600;line-height:1.3;color:var(--accent);transition:opacity .5s;text-wrap:balance}
+.table.joue .invite{opacity:.35}
+.bande h2.meta{font-size:18px;line-height:1.3;letter-spacing:0;font-weight:600}
+.fiche{position:absolute;left:0;top:0;height:var(--h);max-width:min(330px,24vw);display:flex;flex-direction:column;justify-content:end;gap:3px;padding-bottom:4px;pointer-events:none;will-change:transform}
+.fiche.gauche{text-align:right}
+.ecoute{display:flex;align-items:center;gap:10px;margin-top:14px}
+.fiche strong{font-size:clamp(21px,1.9vw,30px);font-weight:640;font-stretch:108%;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.fiche span{color:var(--soft)}
+.fiche em{font-style:normal;font-weight:600;font-size:clamp(18px,1.5vw,23px);line-height:1.25;color:var(--accent);margin-top:9px}.fiche small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
 .body{font-size:18px;color:color-mix(in oklab,var(--ink) 88%,var(--ground));max-width:40em;text-wrap:pretty}
 .note,.stack{color:var(--soft);font-size:15px;line-height:1.5}.note+.stack{margin-top:10px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:99px;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:1px solid var(--line);transition:background .3s,color .3s,border-color .3s}
@@ -177,21 +190,34 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 header.mue,.mue::before{box-shadow:0 10px 34px rgb(0 0 0/.24)}
 
 /* a word for me */
-#mot[open]{display:block}
-#mot{width:min(580px,calc(100vw - 28px));height:fit-content;max-height:calc(100dvh - 28px);margin:auto;border-radius:22px;overflow:auto;background:color-mix(in oklab,var(--ground) 91%,var(--ink));box-shadow:0 0 0 1px var(--line),0 40px 120px rgb(0 0 0/.5)}
-#mot::backdrop{background:rgb(0 0 0/.55);backdrop-filter:blur(9px)}
-#mot header{padding:22px 22px 4px 30px;justify-content:space-between}#mot h2{font-size:clamp(30px,4vw,42px)}#mot .close{margin-left:0;flex:none}
-#mot form,#mot .recu{padding:10px 30px 28px;display:grid;gap:16px}
-#mot label{display:grid;gap:7px;font-size:15px;font-weight:560}
-#mot input,#mot textarea{font:inherit;font-size:17px;font-weight:400;color:var(--ink);width:100%;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in oklab,var(--ink) 34%,var(--ground));background:color-mix(in oklab,var(--ground) 82%,#000);transition:border-color .3s}
-#mot textarea{min-height:150px;resize:vertical;field-sizing:content;max-height:38vh}
-#mot :is(input,textarea):focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
-#mot .deux{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#mot[open]{display:block;animation:carte .7s var(--ease) both}
+@keyframes carte{from{opacity:0;transform:translateY(60px) rotate(-3deg)}}
+#mot{--papier:#F4E7D2;--encre:#241726;--brun:#7E4C0C;--rouge:#B3261E;width:min(900px,calc(100vw - 28px));height:fit-content;max-height:calc(100dvh - 28px);margin:auto;border-radius:10px;overflow:auto;color:var(--encre);background:radial-gradient(90% 120% at 100% 0,#FBD9A6,transparent 62%),radial-gradient(80% 90% at 0 100%,#F3C4B0,transparent 60%),var(--papier);box-shadow:0 40px 120px rgb(0 0 0/.55)}
+#mot::backdrop{background:rgb(0 0 0/.6);backdrop-filter:blur(9px)}
+#mot .close{position:absolute;z-index:2;right:12px;top:12px;margin:0;color:var(--encre);border-color:rgb(36 23 38/.25);background:none}#mot .close:hover{border-color:var(--encre)}
+#mot form{display:grid;grid-template-columns:1.2fr 1fr;padding:38px 0}
+#mot .recto,#mot .verso{padding:0 38px;display:flex;flex-direction:column;gap:18px}#mot .verso{border-left:1.5px solid rgb(126 76 12/.3)}
+#mot h2{font-size:clamp(34px,3.6vw,46px);line-height:1.02}
+#mot label{display:grid;gap:2px;font-size:15px;font-weight:600;color:var(--brun)}#mot .recto label{flex:1;grid-template-rows:auto 1fr;margin-top:4px}
+#mot input,#mot textarea{font:inherit;font-size:18px;font-weight:450;color:var(--encre);width:100%;border:0;border-radius:0;outline:0;background:none;padding:0;caret-color:var(--rouge)}
+#mot input{height:40px;border-bottom:1.5px solid rgb(126 76 12/.45);transition:border-color .3s,box-shadow .3s}
+#mot textarea{line-height:36px;min-height:216px;max-height:42vh;resize:none;background:repeating-linear-gradient(transparent 0 34.5px,rgb(126 76 12/.36) 34.5px 36px) local;transition:background-color .3s}
+#mot textarea::placeholder{color:rgb(36 23 38/.62)}
+#mot input:focus{border-color:var(--rouge);box-shadow:0 1.5px var(--rouge)}#mot .recto label{position:relative}#mot .recto label:focus-within::before{content:"";position:absolute;left:-15px;top:30px;bottom:0;width:2.5px;border-radius:2px;background:var(--rouge)}
+#mot input:-webkit-autofill{-webkit-text-fill-color:var(--encre);transition:background-color 99999s}
 #mot .piege{position:absolute;left:-9999px}
-#mot .pose{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;font-size:15px;color:var(--soft)}
-#mot .btn[disabled]{opacity:.6;cursor:default}
-#mot .rate{color:var(--ink);font-size:16px}#mot .rate:empty,#mot [hidden]{display:none}
-#mot .recu{padding-bottom:34px;font-size:19px;line-height:1.45}
+#mot .timbre{position:relative;align-self:flex-end;width:142px;margin:-6px 34px 6px 0;color:var(--encre)}
+#mot .timbre>div{padding:9px;background:#FFFBF3;rotate:3deg;transition:rotate .6s var(--ease);filter:drop-shadow(0 3px 5px rgb(36 23 38/.3));-webkit-mask:radial-gradient(circle,#0000 3px,#000 3.4px) -6px -6px/12px 12px,linear-gradient(#000 0 0) center/calc(100% - 12px) calc(100% - 12px) no-repeat;mask:radial-gradient(circle,#0000 3px,#000 3.4px) -6px -6px/12px 12px,linear-gradient(#000 0 0) center/calc(100% - 12px) calc(100% - 12px) no-repeat}
+#mot .timbre:hover>div{rotate:-1deg}#mot .timbre img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:60% 0}
+#mot .timbre svg{position:absolute;width:210px;left:-92px;bottom:-14px;rotate:-9deg;visibility:hidden;mix-blend-mode:multiply}#mot .timbre text{fill:currentColor;stroke:none;font-size:12.5px;font-weight:700;letter-spacing:.06em}#mot .timbre .jour{font-size:15px;letter-spacing:0}
+#mot .pose{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin-top:8px;font-size:15px}#mot .pose a,#mot .rate a{color:var(--encre)}
+#mot .btn.main{background:var(--encre);border-color:var(--encre);color:#FBEFDD;padding:0 26px}#mot .btn.main:hover{background:var(--rouge);border-color:var(--rouge)}#mot .btn[disabled]{opacity:.6;cursor:default}
+#mot .rate{margin:0;font-size:16px;line-height:1.4}#mot :is(.rate,.recu):empty{display:none}
+#mot .recu{margin:10px 0 0;font-size:clamp(24px,3vw,34px);line-height:1.22;font-weight:560;max-width:20ch;text-wrap:balance}
+/* sent: the postmark lands on the stamp */
+#mot.parti :is(label,.pose){visibility:hidden}#mot.parti .recto label{position:absolute}
+#mot.parti .timbre svg{visibility:visible;animation:cachet .38s cubic-bezier(.3,0,.2,1) both}#mot.parti .timbre>div{animation:choc .4s .24s var(--ease)}
+@keyframes cachet{from{opacity:0;transform:scale(2.2) rotate(14deg)}}@keyframes choc{30%{transform:scale(.95)}}
 
 /* motion: the film behind the door you open settles into its frame */
 ::view-transition-group(vedette){animation-duration:.7s;animation-timing-function:var(--ease)}
@@ -231,21 +257,24 @@ dialog .close svg{width:16px;height:16px}
   .cats{justify-content:start;overflow-x:auto;scrollbar-width:none;padding:0 14px}.cats a{min-height:44px;padding:0 13px}.noms{display:none}
   .accueil{padding:90px 20px 34px}
   .fond::after{background:linear-gradient(0deg,var(--ground) 8%,color-mix(in oklab,var(--ground) 74%,transparent) 46%,color-mix(in oklab,var(--ground) 20%,transparent) 78%,color-mix(in oklab,var(--ground) 70%,transparent))}
-  .rayons li{display:block;padding:5px 0}.rayon{font-size:clamp(36px,min(11.4vw,6.8svh),60px)}
+  .rayons li{display:block;padding:5px 0}.rayon{font-size:clamp(30px,min(11.4vw,5.7svh),60px)}
   .rayons p{opacity:1;pointer-events:auto;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}.rayons p a{margin-right:10px;pointer-events:none}
   .accueil .stop{right:20px;bottom:auto;top:74px}
   .cadre{height:auto;width:100%}.media{--b:0%}
   .piece+.piece{padding-top:0}.piece{scroll-margin-top:0}.piece+.piece{scroll-margin-top:var(--bar)}
   .bande{display:block;min-height:0;padding:18px 20px 0}.bande h2{font-size:clamp(34px,10vw,48px)}.bande .lead{margin-top:10px;font-size:18px}.outils{flex-wrap:wrap;margin-top:16px}
+  .frise{grid-template-columns:repeat(var(--n),64px);justify-content:start;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:4px 20px}.frise b{top:0;bottom:0}
   .texte{display:block;padding:18px 20px 11vh}.body{font-size:16px}.note,.stack{font-size:14px;margin-top:12px}
   .duo{display:block;min-height:0;padding:calc(var(--bar) + 8px) 20px 11vh}.piece+.duo{padding-top:8px}
   .duo .cadre{height:auto;width:min(100%,330px);margin:0 auto 26px}
   .droite{gap:6px}.droite .lang{margin-left:6px;gap:10px}
-  .cv{grid-template-columns:minmax(0,1fr);padding:calc(var(--bar) + 6px) 12px 9vh}.cote{flex-wrap:wrap;padding:0 8px}.table{--h:calc((100vw - 40px)*.5625);margin-top:26px}.bandeau{overflow-x:auto;scrollbar-width:none;margin:0 -20px;border-radius:0}.zoom{width:max-content;margin:0 50vw}.zoom img{max-width:none;width:auto;height:190px}.zoom b,.bandeau input{display:none}.table::after{content:"";position:absolute;left:50%;top:calc(var(--h) + 14px);width:2px;height:190px;margin-left:-1px;background:var(--ink);box-shadow:0 0 0 1px rgb(0 0 0/.45);pointer-events:none}.invite{position:static;height:auto;max-width:none;justify-content:center;text-align:center;font-size:17px;margin-top:12px}
+  .cv{grid-template-columns:minmax(0,1fr);padding:calc(var(--bar) + 6px) 12px 9vh}.cote{flex-wrap:wrap;padding:0 8px}.table{--h:calc((100vw - 40px)*.5625);margin-top:26px}.bandeau{overflow-x:auto;scrollbar-width:none;margin:0 -20px;border-radius:0}.zoom{width:max-content;margin:0 50vw}.zoom img{max-width:none;width:auto;height:190px}.zoom b,.bandeau input{display:none}.table::after{content:"";position:absolute;left:50%;top:calc(var(--h) + 14px);width:2px;height:190px;margin-left:-1px;background:var(--ink);box-shadow:0 0 0 1px rgb(0 0 0/.45);pointer-events:none}.table{display:flex;flex-direction:column}.table>*{order:2}.table .vue,.table .bandeau{order:0}.vue{flex:none}.bandeau{flex:none}.table .fiche{order:1;position:static;transform:none!important;height:auto;min-height:134px;max-width:none;justify-content:start;text-align:center;padding:14px 0 0}.invite{text-align:center;margin-top:6px}
   .feuille{--z:1.3;width:auto}.page article>div:first-child{padding-right:20px}.page{width:auto}.page header{grid-template-columns:minmax(0,1fr) 84px!important;gap:14px!important;padding:16px!important}.page header img{width:84px!important;height:104px!important}
   .page header>div>p,.page header>div>div:last-child{width:calc(100% + 98px)}.page header>div>div:last-child{grid-template-columns:1fr!important}
   #corps{grid-template-columns:minmax(0,1fr)!important;gap:22px!important;padding:16px 16px 6px!important}#corps>div:last-child{order:-1}#corps span{white-space:normal!important}
-  #mot header{padding:16px 16px 2px 20px}#mot form,#mot .recu{padding:8px 20px 22px}#mot .deux{grid-template-columns:1fr}
+  #mot form{grid-template-columns:1fr;padding:24px 0;gap:18px}#mot .recto,#mot .verso{padding:0 22px;gap:14px}#mot .verso{border:0}
+  #mot h2{font-size:27px;padding-right:112px;min-height:150px}#mot textarea{min-height:144px}
+  #mot .timbre{position:absolute;right:22px;top:66px;width:92px;margin:0}#mot .pose a{font-size:14px}#mot .btn.main{padding:0 20px}#mot.parti .recu{margin-top:22px}#mot .timbre>div{padding:7px}#mot .timbre svg{width:140px;left:-62px}
   .suite{padding:9vh 20px 7vh}.about{padding:12vh 20px 7vh}
   .about dl div{grid-template-columns:1fr;gap:2px}
   dialog header{padding:10px 14px;gap:14px}.stage{padding:0 0 14px}dialog .away{display:none}dialog .close{margin-left:auto}
@@ -256,7 +285,7 @@ dialog .close svg{width:16px;height:16px}
 <header class="bar">
   <a class="me" href="#">Tidiane Sow</a>
   <nav><div class="cats"></div><div class="noms"></div></nav>
-  <div class="droite"><a class="puce cvb" href="#cv"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h7l3.500 3.500v11.500H5zM12 2.500V6h3.500M7.800 10h4.800M7.800 13.200h4.800"/></svg><span class="long"><span data-t="voir"></span></span><span>CV</span></a>
+  <div class="droite"><a class="puce cvb" href="#cv"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h7l3.500 3.500v11.500H5zM12 2.500V6h3.500M7.800 10h4.800M7.800 13.200h4.800"/></svg><span class="long"><span data-t="voir"></span></span><span data-t="cvnom"></span></a>
   <a class="puce ecrire" href="#ecrire"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500h15v11h-15zM3 5l7 5.800L17 5"/></svg><span data-t="contact"></span></a>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></div></div>
 </header>
@@ -267,15 +296,19 @@ dialog .close svg{width:16px;height:16px}
   <div class="stage" id="stage"></div>
 </dialog>
 <dialog id="mot" aria-labelledby="mTitre">
-  <header><h2 class="wide" id="mTitre" data-t="contact"></h2><button class="close" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button></header>
+  <button class="close" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
   <form>
-    <label><span data-t="message"></span><textarea name="message" required maxlength="4000"></textarea></label>
-    <div class="deux"><label><span data-t="nom"></span><input name="nom" required maxlength="80" autocomplete="name"></label><label><span data-t="mail"></span><input name="mail" type="email" required maxlength="160" autocomplete="email"></label></div>
-    <label class="piege" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
-    <p class="rate" role="alert"></p>
-    <div class="pose"><button class="btn main" type="submit" data-t="envoyer"></button><a href="mailto:ytidiane.sow@gmail.com">ytidiane.sow@gmail.com</a></div>
+    <div class="recto"><h2 class="wide" id="mTitre" data-t="carte"></h2>
+      <label><span data-t="message"></span><textarea name="message" required maxlength="4000"></textarea></label>
+      <p class="recu" role="status"></p></div>
+    <div class="verso"><div class="timbre" aria-hidden="true"><div><img src="media/cv/photo.webp" alt="" loading="lazy"></div>
+        <svg viewBox="0 0 230 110" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="55" cy="55" r="50"/><circle cx="55" cy="55" r="33"/><path id="tour" d="M14.500 55a40.500 40.500 0 1 1 81 0a40.500 40.500 0 1 1 -81 0" stroke="none"/><text><textPath href="#tour" startOffset="4%">TOULOUSE · TOULOUSE ·</textPath></text><text class="jour" x="55" y="60" text-anchor="middle"></text><path d="M112 28q14-9 28 0t28 0 28 0 28 0M112 46q14-9 28 0t28 0 28 0 28 0M112 64q14-9 28 0t28 0 28 0 28 0M112 82q14-9 28 0t28 0 28 0 28 0"/></svg></div>
+      <label><span data-t="nom"></span><input name="nom" required maxlength="80" autocomplete="name"></label>
+      <label><span data-t="mail"></span><input name="mail" type="email" required maxlength="160" autocomplete="email"></label>
+      <label class="piege" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
+      <p class="rate" role="alert"></p>
+      <div class="pose"><button class="btn main" type="submit" data-t="envoyer"></button><a href="mailto:ytidiane.sow@gmail.com">ytidiane.sow@gmail.com</a></div></div>
   </form>
-  <p class="recu" role="status" hidden></p>
 </dialog>
 <template id="cv-en"><section class="page">
 <header style="background:var(--tete);color:var(--clair);padding:18px 27px 12px 34px;display:grid;grid-template-columns:1fr 165px;gap:28px;align-items:start"><div style="display:flex;flex-direction:column;gap:10px"><div><div style="display:inline-block;background:var(--badge);color:var(--surbadge);padding:2px 12px;font-size:24px;font-weight:700;line-height:1.2">Tidiane</div><div style="font-size:44px;font-weight:700;letter-spacing:-.025em;line-height:1">SOW</div><div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--or);margin-top:5px">Developer &amp; AI Integrator</div></div>
@@ -301,9 +334,9 @@ dialog .close svg{width:16px;height:16px}
 <section style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;align-items:center;gap:9px;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--trait)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.500-7 10-7 10Z"/></svg><div style="position:relative"><svg viewBox="0 0 240 40" preserveAspectRatio="none" style="position:absolute;left:-9px;top:-3px;width:calc(100% + 20px);height:calc(100% + 8px)"><path d="M8,24 C46,7 128,4 200,10 C232,13 238,19 232,27 C224,37 132,39 88,35 C50,32 -2,36 8,24 Z" fill="var(--tache)"/></svg><h2 style="position:relative;margin:0;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Centres d'intérêt</h2></div></div><div style="font-size:10.2px;line-height:1.5;text-align:center"><span style="white-space:nowrap">Illustration et concept art ·</span> <span style="white-space:nowrap">Beatmaking et montage ·</span> <span style="white-space:nowrap">Jeux de combat (ancien compétiteur Smash Melee) ·</span> <span style="white-space:nowrap">Jeux de plateau et théorie des jeux ·</span> <span style="white-space:nowrap">Science-fiction et questions d’IA</span></div></section></div></div></section></template>
 
 <script>
-const CATS = ['web','app','game','mod','toy'];
+const CATS = ['web','app','game','mod','toy','crea'];
 /* what plays on the home page behind each category */
-const PHARE = {web:'kingchicken', app:'optiscience', game:'mechrogue', mod:'roguefus', toy:'oilmaker'};
+const PHARE = {web:'kingchicken', app:'optiscience', game:'mechrogue', mod:'roguefus', toy:'oilmaker', crea:'dessin'};
 /* order on the page; d: month it started, h / a: hues measured in its own images, r: ratio of its film */
 const META = {
   kingchicken:{d:'2026-09',h:55,a:62}, nailosaurus:{d:'2026-09',h:25,a:85}, bdpassion:{d:'2026-09',h:235,a:80},
@@ -311,7 +344,7 @@ const META = {
   gentiane:{d:'2026-09',h:265,a:325}, crible:{d:'2026-08',h:320,a:20}, optiscience:{d:'2026-08',h:305,a:350},
   mechrogue:{d:'2026-12',h:345,a:50,r:1920/1014}, mechsmash:{d:'2026-12',h:15,a:75,r:1920/1014}, duel:{d:'2026-10',h:255,a:85,r:1920/1014}, tunerunner:{d:'2026-09',h:330,a:45,r:1920/1014}, toner:{d:'2026-09',h:60,a:50},
   roguefus:{d:'2026-12',h:75,a:92}, entropie:{d:'2026-12',h:285,a:30}, acrosseden:{d:'2026-10',h:20,a:35}, dst:{d:'2026-09',h:75,a:80,r:1440/760},
-  oilmaker:{d:'2026-11',h:350,a:20}, dismember:{d:'2026-12',h:330,a:45,r:1.6}, kapish:{d:'2026-08',h:300,a:50,r:1.6}, tidiadi:{d:'2026-08',h:315,a:350,r:1280/820}, montage:{d:'2026-05',h:25,a:85}, dessin:{d:'2026-08',h:45,a:20,r:1080/760},
+  oilmaker:{d:'2026-11',h:350,a:20}, dismember:{d:'2026-12',h:330,a:45,r:1.6}, kapish:{d:'2026-08',h:300,a:50,r:1.6}, tidiadi:{d:'2026-08',h:315,a:350,r:1280/820}, montage:{d:'2026-05',h:25,a:85}, dessin:{d:'2026-08',h:45,a:20,r:1080/760}, 'dessin-2':{d:'2025-05',h:75,a:60,r:1440/1016}, 'dessin-3':{d:'2025-05',h:60,a:45,r:1280/904},
 };
 const P = [
  {id:'mechrogue', cat:'game', title:'Mech Rogue', poster:'media/mechrogue.jpg', video:'media/mechrogue.mp4',
@@ -463,10 +496,13 @@ const P = [
       body:'Here it is the French public finance officer exam, 2027 session. From public documents, past papers and official texts, I built 148 topics and 465 exercises. The app aims its questions at what resists, tracks your answers and brings mistakes back at the right moment. When an idea won’t go in, you handle it: push the curve, sort the timeline. For the oral, a jury asks out loud, then follows up. The same recipe can be cut for another exam, with a Socratic tutor if it needs one.', note:'The app is in French.'},
   fr:{type:'Préparation de concours', line:'Un outil de révision taillé sur mesure pour un seul concours.',
       body:'Ici, celui de contrôleur des Finances publiques, session 2027. De documents publics, annales et textes officiels, j’ai tiré 148 notions et 465 exercices. L’appli cible ses questions sur ce qui résiste, suit les essais et fait revenir les erreurs au bon moment. Quand une notion ne rentre pas, on la manipule : on pousse la courbe, on range la frise. Pour l’oral, un jury pose ses questions à voix haute, puis relance. La même recette se retaille pour un autre concours, avec un tuteur socratique s’il en faut un.'}},
- {id:'dessin', cat:'toy', title:'Drawing 3', video:'media/dessin.mp4', stack:['Clip Studio Paint','Photoshop'],
-  en:{type:'Drawing', line:'A sketch growing under the pencil, from the first stroke to the full shape.', body:'Fifty seconds, sped up, for a drawing made by hand. One half is built stroke after stroke, then it answers itself across the page.'},
-  fr:{type:'Dessin', line:'Un croquis qui pousse sous le crayon, du premier trait à la forme entière.', body:'Cinquante secondes en accéléré pour un dessin fait à la main. Une moitié se construit trait après trait, puis elle se répond d’un bout à l’autre de la page.'}},
- {id:'montage', cat:'toy', title:'Pogo, but it’s anime', video:'media/montage.mp4', link:'https://www.youtube.com/watch?v=fGa_VoF6dUg', stack:[],
+ /* the drawings have a name, but it is his: here they only carry their date */
+ {id:'dessin', cat:'crea', video:'media/dessin.mp4', stack:['Clip Studio Paint','Photoshop'],
+  en:{type:'Drawing', note:'Music: “Memmy (Recuerdo)” (feat. Gabriel da Rosa), Knxwledge RMX.'}, fr:{type:'Dessin', note:'Musique : « Memmy (Recuerdo) » (feat. Gabriel da Rosa), Knxwledge RMX.'}},
+ {id:'dessin-2', cat:'crea', video:'media/dessin-2.mp4', stack:['Clip Studio Paint'], en:{type:'Drawing'}, fr:{type:'Dessin'}},
+ /* frise: the second each object starts at; its picture is a square of media/ID-frise.webp */
+ {id:'dessin-3', cat:'crea', video:'media/dessin-3.mp4', stack:['Clip Studio Paint'], frise:[0,5.12,10.02,12.12,14.42,16.42,19.82,21.32,24.12,33.62,37.82], en:{type:'Drawing'}, fr:{type:'Dessin'}},
+ {id:'montage', cat:'crea', title:'Pogo, but it’s anime', video:'media/montage.mp4', link:'https://www.youtube.com/watch?v=fGa_VoF6dUg', stack:[],
   en:{type:'Video editing', line:'A montage I cut from anime, in the spirit of Pogo.', body:'Forty-four seconds cut entirely by hand, without AI: 57 shots, each cut set on the music, marker after marker. Turn the sound on.', table:'The edit, as it looks in Vegas. The top track is the film; the greyed ones are muted. Every orange line is a marker I placed.', note:'Music: “Seven Bridge”, In a blue shirt.'},
   fr:{type:'Montage vidéo', line:'Un montage que j’ai fait à partir d’animés, à la manière de Pogo.', body:'Quarante-quatre secondes montées entièrement à la main, sans IA : 57 plans, chaque coupe calée sur la musique, repère après repère. Mets le son.', table:'Le montage, tel qu’il est dans Vegas. La piste du haut, c’est le film ; les grisées sont en muet. Chaque trait orange est un repère que j’ai posé.', note:'Musique : « Seven Bridge », In a blue shirt.'}},
 ];
@@ -494,27 +530,27 @@ const NEUF = {
     fr:{line:'Un journal des émotions, pensé pour être utilisé par des praticiens avec leurs patients.', body:'Tout part d’un exercice de cahier thérapeutique qu’une enfant avait reçu sur une feuille blanche, sans couleur. Gentiane en fait une appli apaisée : nommer l’émotion, graduer son intensité, noter ce qu’on faisait et ce qu’on ressentait dans le corps, puis y revenir à deux.'}},
   toner:{docs:'https://tidianetone.github.io/TonerTacticDoc/'}, bdpassion:{}, montage:{},
 };
-const MUETS = ['kingchicken','nailosaurus','bdpassion','crible','gentiane','optiscience','mnemosyne'];
+const MUETS = ['kingchicken','nailosaurus','bdpassion','crible','gentiane','optiscience','mnemosyne','dessin-2','dessin-3'];
 P.forEach(p => { const {en, fr, ...n} = NEUF[p.id] || {}; Object.assign(p, META[p.id], n); Object.assign(p.en, en); Object.assign(p.fr, fr); });
 const ordre = Object.keys(META); P.sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id));
 P.forEach(p => { if (p.video) p.poster = p.vposter = `media/affiche/${p.id}.jpg`; });
 
 const T = {
- en:{contact:'Write to me',
+ en:{contact:'Contact', carte:'Let’s bring your project to life', bonjour:'Hi Tidiane,',
   intro:'I’m a developer and AI integrator in Toulouse. I build websites, apps and games, and wire AI into them where it helps.',suite:'Next',
-  game:'Games',web:'Websites',app:'Apps',toy:'Creative tools',mod:'Modding',
-  son:'Sound',vol:'Volume',stop:'Pause videos',go:'Play videos',plein:'Full screen',docs:'Docs (in French)', table:'Browse the edit, in seconds', survole:'Run your mouse over the timeline: every block is a shot. Click to play the film from there.', glisse:'Slide the timeline with your finger: every block is a shot.', plan:'Shot',live:'Try it',shots:'Screens',open:'Open in a new tab',workshop:'Steam Workshop',close:'Close',
-  voir:'See my', nom:'Name', mail:'Email, so I can reply', message:'Message', envoyer:'Send', envoi:'Sending…', recu:'Got it, thank you. I’ll reply by email.', rate:'It didn’t go through. Your message is still here: ', parmail:'send it by email instead',
+  game:'Games',web:'Websites',app:'Apps',toy:'Creative tools',crea:'Creations',dessins:'Drawings',mod:'Modding',
+  son:'Sound',vol:'Volume',stop:'Pause videos',go:'Play videos',plein:'Full screen',docs:'Docs (in French)', table:'Browse the edit, in seconds', survole:'Run your mouse over the timeline: every block is a shot. Click to play the film from there.', glisse:'Slide the timeline with your finger: every block is a shot.', plan:'Shot', ep:'Episode', gen:'Ending', anim:'Animated by', animflou:'Attributed to', objet:'Go to object',live:'Try it',shots:'Screens',open:'Open in a new tab',workshop:'Steam Workshop',close:'Close',
+  voir:'', cvnom:'Curriculum', nom:'Your name', mail:'Your email', message:'Your idea', envoyer:'Send', envoi:'Sending…', recu:'Your card is on its way. Thank you, I’ll reply by email.', rate:'It didn’t go through. Your message is still here: ', parmail:'send it by email instead',
   cv:'CV', cvmot:'Point at a project to see it move. Click to go there.', cvtouche:'Tap a project to go there.', pdf:'Download the PDF', yt:'YouTube',
   about:'Game design, web design, illustration, editing, and a drive to follow my curiosity: I draw on all of it to orchestrate projects around a clear vision.',
   outils:'What these projects run on',end:'Got a project in mind?',foot:'Available remote. Duel the Myst and Entropie reuse Duelyst’s art as fan projects.',
   tools:[['AI pipelines','faster-whisper, Demucs, NLLB-200, PyTorch, Ollama, ffmpeg'],['LLM and agents','Claude API, DeepSeek API, Claude Code'],['Vision','MediaPipe, OpenCV, live webcam, OCR'],['Backend','Python, FastAPI, Node.js, Linux VPS'],['Frontend','JavaScript, three.js, offline PWA'],['Games and 3D','Godot 4, Blender scripted in Python, Photoshop, Clip Studio Paint']]},
- fr:{contact:'M’écrire',
+ fr:{contact:'Me contacter', carte:'Concrétisons ensemble votre projet', bonjour:'Bonjour Tidiane,',
   intro:'Je suis développeur et intégrateur IA à Toulouse. Je fais des sites, des applis et des jeux, et j’y branche de l’IA là où elle sert.',suite:'Ensuite',
-  game:'Jeux',web:'Sites web',app:'Applis',toy:'Outils créatifs',mod:'Modding',
+  game:'Jeux',web:'Sites web',app:'Applis',toy:'Outils créatifs',crea:'Créations',dessins:'Dessins',mod:'Modding',
   son:'Son',vol:'Volume',stop:'Mettre les vidéos en pause',go:'Relancer les vidéos',plein:'Plein écran',live:'Tester',shots:'Écrans',open:'Ouvrir dans un onglet',workshop:'Workshop Steam',close:'Fermer',
-  voir:'Voir mon', nom:'Nom', mail:'E‑mail, pour la réponse', message:'Message', envoyer:'Envoyer', envoi:'Envoi…', recu:'Bien reçu, merci. Je réponds par e‑mail.', rate:'Le message n’est pas parti, mais il est toujours là : ', parmail:'l’envoyer par e‑mail',
-  cv:'CV', cvmot:'Survole un projet pour le voir bouger. Clique pour y aller.', cvtouche:'Touche un projet pour y aller.', pdf:'Télécharger le PDF', yt:'YouTube', docs:'Documentation', table:'Parcourir le montage, en secondes', survole:'Passe ta souris sur la table : chaque bloc est un plan. Clique pour lancer le film à cet endroit.', glisse:'Fais glisser la table du doigt : chaque bloc est un plan.', plan:'Plan',
+  voir:'Voir mon', cvnom:'CV', nom:'Votre nom', mail:'Votre e‑mail', message:'Votre idée', envoyer:'Envoyer', envoi:'Envoi…', recu:'Votre carte est partie. Merci, je vous réponds par e‑mail.', rate:'Le message n’est pas parti, mais il est toujours là : ', parmail:'l’envoyer par e‑mail',
+  cv:'CV', cvmot:'Survole un projet pour le voir bouger. Clique pour y aller.', cvtouche:'Touche un projet pour y aller.', pdf:'Télécharger le PDF', yt:'YouTube', docs:'Documentation', table:'Parcourir le montage, en secondes', survole:'Passe ta souris sur la table : chaque bloc est un plan. Clique pour lancer le film à cet endroit.', glisse:'Fais glisser la table du doigt : chaque bloc est un plan.', plan:'Plan', ep:'Épisode', gen:'Générique de fin', anim:'Animé par', animflou:'Attribué à', objet:'Aller à l’objet',
   about:'Le game design, le web design, l’illustration, le montage et l’envie de poursuivre ma curiosité : je m’en sers pour orchestrer des projets autour d’une vision définie.',
   outils:'Ce qui fait tourner ces projets',end:'Un projet en tête ?',foot:'Disponible en télétravail. Duel the Myst et Entropie reprennent les illustrations de Duelyst, en projets de fan.',
   tools:[['Pipelines IA','faster-whisper, Demucs, NLLB-200, PyTorch, Ollama, ffmpeg'],['LLM et agents','API Claude, API DeepSeek, Claude Code'],['Vision','MediaPipe, OpenCV, webcam en direct, OCR'],['Backend','Python, FastAPI, Node.js, VPS Linux'],['Frontend','JavaScript, three.js, PWA hors ligne'],['Jeu et 3D','Godot 4, Blender scripté en Python, Photoshop, Clip Studio Paint']]}
@@ -525,24 +561,26 @@ let lang = localStorage.getItem('lang') || 'en', held = calm, son = false, vol =
 const petit = matchMedia('(max-width:820px)').matches, de = c => P.filter(p => p.cat === c);
 const t = k => T[lang][k], par = id => P.find(p => p.id === id);
 const mois = d => new Intl.DateTimeFormat(lang, {month:'long', year:'numeric'}).format(new Date(d + '-15')).replace(/^./, c => c.toUpperCase());
+const nomme = p => p.title || `${p[lang].type}, ${mois(p.d)}`;
 const svg = d => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const HP = svg('<path d="M3 7.6v4.8h3.200L10.500 16V4L6.200 7.600z" fill="currentColor"/><path class="ondes" d="M13.200 7.200a4 4 0 0 1 0 5.600M15.600 4.800a7.400 7.400 0 0 1 0 10.400"/><path class="barre" d="M13.600 8l4 4M17.600 8l-4 4"/>');
 const PAUSE = svg('<path d="M7 4.500v11M13 4.500v11"/>'), LIRE = svg('<path d="M6.500 4.200v11.600l9-5.800z" fill="currentColor"/>'), PLEIN = svg('<path d="M3.500 7.500v-4h4M12.500 3.500h4v4M16.500 12.500v4h-4M7.500 16.500h-4v-4"/>');
 
 /* 1080p on a computer, a lighter copy on a phone */
-const film = (p, poster) => `<img class="shot on" src="${poster}" alt=""><video muted loop playsinline preload="none" data-src="${petit ? p.video : p.video.replace('media/', 'media/hd/')}" aria-label="${p.title}"></video>`;
+const film = (p, poster) => `<img class="shot on" src="${poster}" alt=""><video muted loop playsinline preload="none" data-src="${petit ? p.video : p.video.replace('media/', 'media/hd/')}" aria-label="${nomme(p)}"></video>`;
 const ctl = p => !p.video ? '' : (MUETS.includes(p.id) ? '' : `<button class="rond son" type="button">${HP}<span>${t('son')}</span></button><input class="vol" type="range" min="0" max="1" step="0.05" aria-label="${t('vol')}" hidden>`) + `<button class="rond stop" type="button"></button><button class="rond plein" type="button" aria-label="${t('plein')}">${PLEIN}</button>`;
 const acts = p => [p.live && ['live', t('live')], p.shots && !p.live && ['shots', t('shots')]].filter(Boolean).map(([m, l]) => `<button class="btn main${m === 'live' ? ' essai' : ''}" type="button" data-play="${p.id}" data-mode="${m}">${l}</button>`).join('') + (p.docs ? `<a class="btn main" href="${p.docs}" target="_blank" rel="noopener">${t('docs')}</a>` : '') + (p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">${t(p.cat === 'mod' ? 'workshop' : 'yt')}</a>` : '');
+const frise = p => `<div class="lead frise" style="--n:${p.frise.length};--planche:url(media/${p.id}-frise.webp)">${p.frise.map((s, k) => `<button type="button" data-s="${s}" style="--k:${k}" aria-label="${t('objet')} ${k + 1}"></button>`).join('')}<b></b></div>`;
 function piece(p) {
   const L = p[lang], type = L.type.replace(/ · (.)(?=(.))/, (_, a, b) => ', ' + (b === b.toLowerCase() ? a.toLowerCase() : a));
-  const tete = `<h2 class="wide">${p.title}</h2><p class="meta">${type}. ${mois(p.d)}</p>`, lead = `<p class="lead">${L.line}</p>`, outils = `<div class="outils">${acts(p)}${ctl(p)}</div>`;
+  const tete = p.title ? `<h2 class="wide">${p.title}</h2><p class="meta">${type}. ${mois(p.d)}</p>` : `<h2 class="meta">${mois(p.d)}</h2>`, lead = p.frise ? frise(p) : L.line ? `<p class="lead">${L.line}</p>` : '<span class="lead"></span>', outils = `<div class="outils">${acts(p)}${ctl(p)}</div>`;
   const bas = `${L.note ? `<p class="note">${L.note}</p>` : ''}${p.stack.length ? `<p class="stack">${p.stack.join(', ')}</p>` : ''}`, halo = '<canvas class="halo" width="32" height="18"></canvas>';
   if (p.ecran) return `<article class="piece duo" id="${p.id}" style="--r:.5625"><div class="cadre">${halo}<div class="tel vid">${film(p, p.vposter)}</div></div><div>${tete}${lead}<div class="bas"><button class="ecran" type="button" data-play="${p.id}" data-mode="live" aria-label="${t('live')}, ${p.title}"><img src="${p.ecran[lang]}" alt="" loading="lazy"></button><div><p class="body">${L.body}</p>${bas}</div></div>${outils}</div></article>`;
   const vues = p.video ? film(p, p.poster) : (p.shots || [p.poster]).map((s, k) => `<img class="shot${k ? '' : ' on'}" src="${s}" alt="" loading="lazy">`).join('');
-  return `<article class="piece" id="${p.id}" style="--r:${p.r || 16 / 9}"><div class="cadre">${halo}<div class="media vid${p.video && !MUETS.includes(p.id) ? ' entend' : ''}">${vues}</div></div><div class="bande"><div>${tete}</div>${lead}${outils}</div><div class="texte"><p class="body">${L.body}</p><div>${bas}</div>${L.table ? `<figure class="table"><div class="vue"><video muted playsinline preload="none" poster="${p.poster}" data-src="media/${p.id}-plans.mp4"></video><span></span></div><div class="bandeau"><div class="zoom"><img src="media/${p.id}-table.webp" width="1966" height="541" alt="" draggable="false"><i></i><b></b></div><input type="range" min="1.2" max="43.4" step="0.1" value="1.2" aria-label="${t('table')}"></div><p class="invite">${t(petit ? 'glisse' : 'survole')}</p><figcaption class="note">${L.table}</figcaption></figure>` : ''}</div></article>`;
+  return `<article class="piece" id="${p.id}" style="--r:${p.r || 16 / 9}"><div class="cadre">${halo}<div class="media vid${p.video && !MUETS.includes(p.id) ? ' entend' : ''}">${vues}</div></div><div class="bande"><div>${tete}</div>${lead}${outils}</div><div class="texte${L.body ? '' : ' nu'}">${L.body ? `<p class="body">${L.body}</p>` : ''}<div>${bas}</div>${L.table ? `<figure class="table"><div class="vue"><video muted loop playsinline preload="none" poster="${p.poster}" data-src="media/${p.id}-plans.mp4"></video><span></span></div><div class="fiche" aria-live="off"></div><div class="bandeau"><div class="zoom"><img src="media/${p.id}-table.webp" width="1966" height="541" alt="" draggable="false"><i></i><b></b></div><input type="range" min="1.2" max="43.4" step="0.1" value="1.2" aria-label="${t('table')}"></div><div class="ecoute"><button class="rond son" type="button">${HP}<span>${t('son')}</span></button><input class="vol" type="range" min="0" max="1" step="0.05" aria-label="${t('vol')}" hidden></div><p class="invite">${t(petit ? 'glisse' : 'survole')}</p><figcaption class="note">${L.table}</figcaption></figure>` : ''}</div></article>`;
 }
-const fin = () => `<div class="end"><h2 class="wide">${t('end')}</h2><div class="acts"><a class="btn main" href="#ecrire">${t('contact')}</a><a class="btn" href="#cv">${t('voir')} CV</a><a class="btn" href="https://github.com/TidianeTone" target="_blank" rel="noopener">GitHub</a></div></div><footer class="pied">${t('foot')}</footer>`;
-const liens = c => de(c).map(p => `<a href="#${p.id}">${p.title}</a>`).join('');
+const fin = () => `<div class="end"><h2 class="wide">${t('end')}</h2><div class="acts"><a class="btn main" href="#ecrire">${t('contact')}</a><a class="btn" href="#cv">${t('voir')} ${t('cvnom')}</a><a class="btn" href="https://github.com/TidianeTone" target="_blank" rel="noopener">GitHub</a></div></div><footer class="pied">${t('foot')}</footer>`;
+const liens = c => de(c).filter((p, i, l) => p.title || l.findIndex(q => !q.title) === i).map(p => `<a href="#${p.id}">${p.title || t('dessins')}</a>`).join('');
 const accueil = () => `<section class="accueil"><div class="fond">${CATS.map(c => `<video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-c="${c}" poster="media/accueil/${c}.jpg" data-src="media/accueil/${c}${petit ? '-m' : ''}.mp4"></video>`).join('')}</div>
   <h1>${t('intro')}</h1><ul class="rayons">${CATS.map(c => `<li data-c="${c}"><a class="rayon wide" href="#${c}">${t(c)}</a><p>${liens(c)}</p></li>`).join('')}</ul><button class="rond stop" type="button"></button></section>
   <section class="about" id="contact"><h2 class="wide">${t('about')}</h2><h3>${t('outils')}</h3><dl>${t('tools').map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${fin()}</section>`;
@@ -553,14 +591,14 @@ function categorie(c) {
 const cv = () => `<section class="cv" id="cv"><h1>CV</h1><div class="cote"><p class="lead">${t(matchMedia('(hover:hover) and (min-width:1181px)').matches ? 'cvmot' : 'cvtouche')}</p><div class="acts"><a class="btn main" href="media/cv/CV-Tidiane-Sow-${lang}.pdf" download>${t('pdf')}</a><a class="btn" href="#ecrire">${t('contact')}</a></div></div><div class="feuille">${$('#cv-' + lang).innerHTML}</div><div class="apercu" aria-hidden="true"></div></section>`;
 function render() {
   document.documentElement.lang = lang; document.body.dataset.vue = vue; document.title = (vue ? t(vue) + ' · ' : '') + 'Tidiane Sow';
-  tous('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  tous('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); lettre.message.placeholder = t('bonjour');
   tous('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   $('#close').setAttribute('aria-label', t('close'));
   $('.cats').innerHTML = CATS.map(c => `<a href="#${c}"${c === vue ? ' aria-current="page"' : ''}>${t(c)}</a>`).join(''); $('.noms').innerHTML = vue ? liens(vue) : '';
-  $('.cvb').toggleAttribute('aria-current', vue === 'cv'); $('.cvb').setAttribute('aria-label', t('voir') + ' CV'); $('.ecrire').setAttribute('aria-label', t('contact')); $('#mot .close').setAttribute('aria-label', t('close'));
+  $('.cvb').toggleAttribute('aria-current', vue === 'cv'); $('.cvb').setAttribute('aria-label', (t('voir') + ' ' + t('cvnom')).trim()); $('.ecrire').setAttribute('aria-label', t('contact')); $('#mot .close').setAttribute('aria-label', t('close'));
   $('#main').innerHTML = vue === 'cv' ? cv() : vue ? categorie(vue) : accueil();
   vue === 'cv' ? habille() : vue ? allume(de(vue)[0].id) : montre(actif);
-  observe(); etat(); tableau();
+  observe(); etat(); tableau(); friser();
   if (petit && vue && vue !== 'cv') { const a = $('.cats [aria-current]'); a.parentElement.scrollLeft = a.offsetLeft - 20; }
 }
 
@@ -576,7 +614,7 @@ setInterval(() => { if (!vue && tour && !held && !document.hidden && scrollY < i
 /* the project at mid-screen lights the page, and is the only one allowed to be heard */
 let oMid, oVid;
 const teinte = p => { const s = document.documentElement.style; s.setProperty('--ground', `oklch(.19 .055 ${p.h})`); s.setProperty('--accent', `oklch(.83 .12 ${p.a})`); };
-function allume(id) { teinte(par(id)); tous('.noms a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + id)); tous('.vid').forEach(joue); }
+function allume(id) { teinte(par(id)); tous('.noms a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + (par(id).title ? id : 'dessin'))); tous('.vid').forEach(joue); }
 function observe() {
   oMid?.disconnect(); oVid?.disconnect();
   oMid = new IntersectionObserver(es => es.forEach(e => { e.target.mid = e.isIntersecting; e.isIntersecting ? allume(e.target.id) : tous('.vid').forEach(joue); }), {rootMargin: '-50% 0px -50% 0px'});
@@ -584,11 +622,11 @@ function observe() {
   tous('.piece').forEach(e => oMid.observe(e)); tous('.vid').forEach(e => oVid.observe(e));
 }
 /* out of sight, a film gives its memory and its connection back; its poster stays */
-function eteint(m) { const v = m.querySelector('video'); if (v?.src && !document.fullscreenElement) { v.removeAttribute('src'); v.load(); v.classList.remove('vit'); } }
+function eteint(m) { const v = m.querySelector('video'); if (v?.src && !document.fullscreenElement) { if (m.closest('.piece').contains(table?.T)) table.suis(v.currentTime); v.removeAttribute('src'); v.load(); v.classList.remove('vit'); } }
 function joue(m) {
   const v = m.querySelector('video'); if (!v) return;
-  v.muted = !(son && m.closest('.piece').mid); v.volume = vol;
-  if (m.vu && !held && !$('#play').open) { if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', () => v.classList.add('vit'), {once: true}); } v.play().catch(e => { if (e.name === 'NotAllowedError') { v.muted = true; v.play().catch(() => {}); } }); } else v.pause();
+  const T = table?.T.closest('.piece') === m.closest('.piece') ? table : null, s = T?.ici(); v.muted = !(son && m.closest('.piece').mid && !T?.main()); v.volume = vol; T?.ecoute();
+  if (m.vu && !held && !$('#play').open) { if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', () => v.classList.add('vit'), {once: true}); if (s) v.addEventListener('loadedmetadata', () => { v.currentTime = s; }, {once: true}); } v.play().catch(e => { if (e.name === 'NotAllowedError') { v.muted = true; v.play().catch(() => {}); } }); } else v.pause();
 }
 setInterval(() => { if (!held && !$('#play').open) tous('.vid').forEach(m => { const s = m.vu ? [...m.querySelectorAll('.shot')] : []; if (s.length < 2) return;
   const i = s.findIndex(x => x.classList.contains('on')); s[i].classList.remove('on'); s[(i + 1) % s.length].classList.add('on'); }); }, 3600);
@@ -661,34 +699,61 @@ setInterval(() => tous('.piece').forEach(e => { if (!e.mid) return; const m = e.
 /* my edit, playable: the picture of the timeline is linear, so a pixel is an instant of the film.
    x = DEBUT + PAS * seconds, on an image 1966 wide; COUPES are the starts of the 57 shots, read in the Vegas project */
 const PAS = 46.23, DEBUT = -54.02, LARG = 1966, FIN = 43.44, COUPES = [0,.73,1.464,2.198,2.866,3.466,4.334,4.667,5.535,6.469,7.17,7.837,8.438,9.038,9.939,10.64,11.174,12.008,12.775,13.476,14.177,14.711,15.411,16.112,16.813,17.714,18.414,19.115,19.816,20.35,21.084,22.118,22.685,23.152,23.519,24.954,25.622,26.256,26.99,27.657,28.091,28.458,28.825,29.192,29.893,32.128,32.695,33.429,34.831,37.2,37.734,38.368,39.068,39.836,40.47,41.337,42.038];
-let oTable;
+/* who drew what: found by image search (trace.moe), then frame against frame with the credited cuts of sakugabooru.
+   [work, episode, key animator]; e: ending, f: feature film, ? : attributed, not confirmed. What I could not find stays blank */
+const OEUVRES = {csm:'Chainsaw Man', reze:['Chainsaw Man – The Movie: Reze Arc','Chainsaw Man, le film : L’arc de Reze'], hmc:['Howl’s Moving Castle','Le Château ambulant'], dan:'Dandadan', ds:'Demon Slayer: Entertainment District Arc', jjk:'Jujutsu Kaisen', pap:'Paprika', gw:'JoJo’s Bizarre Adventure: Golden Wind', diu:'JoJo’s Bizarre Adventure: Diamond Is Unbreakable', fri:['Frieren: Beyond Journey’s End','Frieren'], arc:'Arcane', mob:'Mob Psycho 100 III', red:'Redline', her:'Sentenced to Be a Hero', nar:'Naruto Shippuden', rok:'Ranking of Kings', blu:'Blue Lock'};
+const CREDITS = `csm e4 coalowl|rok 3|hmc f Atsuko Tanaka|blu 1 Shunpei Mochizuki ?|dan 16|reze f Masato Yonemura ?|dan 17|ds 2|csm e4 coalowl|dan 17|jjk|csm e4 coalowl||jjk 59 Shoutarou Ban ?|dan 12|pap f Kenichi Konishi|reze f houwa|gw 29|jjk 53 Reimi Eda|csm e4 coalowl|diu 39|fri 12 Osamu Sakata|dan 12|hmc f Atsuko Tanaka ?|pap f Hideki Hamasu|reze f Takahito Sakazume ?|jjk 20 Komami Yoshida|arc|diu 39|jjk 20 Hironori Tanaka|mob 12 Takashi Kojima|hmc f Atsuko Tanaka|csm e4 coalowl|diu 39 Nobuhiro Nagata|reze f Mark Kenta Corcoran|reze f Takahiro Watabe|red f Sushio|fri 12 Osamu Sakata|her 9 Atsushi Nanba ?|jjk 59 Shoutarou Ban ?|ds 5||ds 5|dan 18|red f Sushio|fri 12 Osamu Sakata|hmc f Atsuko Tanaka ?|csm e4 coalowl|reze f|reze f|ds 9|hmc f Atsuko Tanaka ?|nar 322 Kenichi Fujisawa|reze f|red f Sushio|csm e3 Shouichi ?|arc`.split('|').map(x => x.split(' '));
+function credit(k) {
+  const [o, ep = '', ...n] = CREDITS[k], w = OEUVRES[o]; if (!w) return ''; const flou = n.at(-1) === '?'; if (flou) n.pop();
+  return `<strong>${Array.isArray(w) ? w[+(lang === 'fr')] : w}</strong>${/\d/.test(ep) ? `<span>${ep[0] === 'e' ? t('gen') + ', ' + t('ep').toLowerCase() : t('ep')} ${ep.replace('e', '')}</span>` : ''}${n.length ? `<em><small>${t(flou ? 'animflou' : 'anim')}</small>${n.join(' ')}</em>` : ''}`;
+}
+let oTable, table;   /* table: what the timeline tells the rest of the page */
 function tableau() {
-  oTable?.disconnect(); const T = $('.table'); if (!T) return;
+  oTable?.disconnect(); table = null; const T = $('.table'); if (!T) return;
   const v = T.querySelector('video'), B = T.querySelector('.bandeau'), Z = T.querySelector('.zoom'), cadre = Z.querySelector('i'), tete = Z.querySelector('b'), vue = T.querySelector('.vue'), no = vue.querySelector('span'), regle = T.querySelector('input');
   const X = s => (DEBUT + PAS * s) / LARG, borne = s => Math.max(1.2, Math.min(FIN - .04, s)), plan = s => { let k = COUPES.length - 1; while (k && COUPES[k] > s + .004) k--; return k; };
-  let vu = false, main = false, t0 = 1.2, veut = null, repos, k = 0, fin = FIN;
+  let vu = false, main = false, t0 = 1.2, veut = null, repos, k = 0, fin = FIN, dit = -1; const fiche = T.querySelector('.fiche');
+  /* one film, two screens: when the big one scrolls away, the timeline carries its sound on from the same instant; under your pointer, each shot plays its own sample */
+  const piece = T.closest('.piece'), grand = piece.querySelector('.vid'), seul = () => son && piece.mid && !grand.vu;
+  const ecoute = () => { v.volume = vol; v.muted = !(son && piece.mid && (main || !grand.vu)) || $('#play').open; if (!main && !vu) { if (seul() && !held) { if (!v.src) v.src = v.dataset.src; joueTable(); } else v.pause(); } else if (!main && !held && !calm && v.paused) joueTable(); };
+  const joueTable = () => v.play().catch(e => { if (e.name === 'NotAllowedError') { v.muted = true; v.play().catch(() => {}); } });
+  table = {T, ecoute, main: () => main, ici: () => v.src && !v.muted ? v.currentTime : 0, suis: s => { if (son && !main && piece.mid) { va(borne(s)); ecoute(); } }};
   const va = s => { t0 = s; if (!v.src) return; if (v.seeking) veut = s; else v.currentTime = s + .012; };   /* a hair inside the frame, never on its edge */
   v.addEventListener('seeked', () => { if (veut !== null) { const s = veut; veut = null; v.currentTime = s + .012; } });
   v.addEventListener('loadedmetadata', () => va(t0));
   function montrePlan(s, deplace = true) {
     k = plan(s); fin = COUPES[k + 1] ?? FIN; const a = Math.max(0, X(COUPES[k])), w = X(fin) - a, x = X(s);
     cadre.style.left = a * 100 + '%'; cadre.style.width = w * 100 + '%'; tete.style.left = x * 100 + '%'; no.textContent = `${t('plan')} ${k + 1} / ${COUPES.length}`;
+    if (dit !== k) { dit = k; fiche.innerHTML = credit(k); }
     if (petit) { if (deplace) B.scrollLeft = x * Z.offsetWidth; }
-    else vue.style.transform = `translateX(${Math.max(0, Math.min(T.clientWidth - vue.offsetWidth, x * T.clientWidth - vue.offsetWidth / 2))}px)`;
+    else { const l = Math.max(0, Math.min(T.clientWidth - vue.offsetWidth, x * T.clientWidth - vue.offsetWidth / 2)), g = l > (T.clientWidth - vue.offsetWidth) / 2;   /* the credit stands on the side that has room */
+      vue.style.transform = `translateX(${l}px)`; fiche.classList.toggle('gauche', g); fiche.style.transform = g ? `translateX(calc(${l - 26}px - 100%))` : `translateX(${l + vue.offsetWidth + 26}px)`; }
   }
   /* resting on a shot plays it, in a loop; nobody around, the whole edit runs by itself, as an invitation */
-  const repose = () => { clearTimeout(repos); repos = setTimeout(() => { if (vu) v.play().catch(() => {}); }, 220); };
-  const prend = s => { main = true; T.classList.add('joue'); v.pause(); s = borne(s); const i = plan(s), f = COUPES[i + 1] ?? FIN; s = Math.min(s, f - .034); va(s); montrePlan(s, false); regle.value = s; repose(); };
-  const lache = () => { main = false; Z.style.transform = ''; clearTimeout(repos); if (vu && !held && !calm) v.play().catch(() => {}); else v.pause(); };
+  const repose = () => { clearTimeout(repos); repos = setTimeout(() => { if (vu) joueTable(); }, son ? 90 : 220); };
+  const prend = s => { if (!main) { main = true; joue(grand); } T.classList.add('joue'); v.pause(); s = borne(s); const i = plan(s), f = COUPES[i + 1] ?? FIN; s = Math.min(s, f - .034); va(s); montrePlan(s, false); regle.value = s; repose(); };
+  const lache = () => { main = false; Z.style.transform = ''; clearTimeout(repos); joue(grand); if ((vu || seul()) && !held && (!calm || seul())) joueTable(); else v.pause(); };
   if (petit) B.addEventListener('scroll', () => { if (main) prend((B.scrollLeft / Z.offsetWidth * LARG - DEBUT) / PAS); });
-  if (petit) B.addEventListener('touchstart', () => { main = true; v.pause(); }, {passive: true});
+  if (petit) B.addEventListener('touchstart', () => { main = true; joue(grand); v.pause(); }, {passive: true});
   const pointe = e => { const q = B.getBoundingClientRect(), x = Math.max(0, Math.min(1, (e.clientX - q.left) / q.width)); if (!calm) { Z.style.transformOrigin = `${x * 100}% 22%`; Z.style.transform = 'scale(1.9)'; } prend((x * LARG - DEBUT) / PAS); };   /* it grows around the pointer, so what is under it stays under it */
   if (!petit) { B.addEventListener('pointermove', pointe); B.addEventListener('pointerleave', lache); regle.addEventListener('input', e => { if (!B.matches(':hover')) prend(+regle.value); }); regle.addEventListener('blur', () => { if (!B.matches(':hover')) lache(); }); }
-  const lance = () => { const f = T.closest('.piece').querySelector('.vid video'); if (!f.src) f.src = f.dataset.src; const s = t0; const pose = () => { f.currentTime = s; }; f.readyState ? pose() : f.addEventListener('loadedmetadata', pose, {once: true}); held = false; etat(); T.closest('.piece').scrollIntoView({behavior: calm ? 'instant' : 'smooth'}); };
+  const lance = () => { main = false; clearTimeout(repos); const f = T.closest('.piece').querySelector('.vid video'); if (!f.src) f.src = f.dataset.src; const s = t0; const pose = () => { f.currentTime = s; }; f.readyState ? pose() : f.addEventListener('loadedmetadata', pose, {once: true}); held = false; etat(); T.closest('.piece').scrollIntoView({behavior: calm ? 'instant' : 'smooth'}); };
   B.addEventListener('click', lance); regle.addEventListener('keydown', e => { if (e.key === 'Enter') lance(); });
   const bat = () => { if (!T.isConnected || !vu) return; if (!v.paused && !v.seeking) { let s = v.currentTime; if (main && s >= fin - .03) { s = COUPES[k] < 1.2 ? 1.2 : COUPES[k]; va(s); } else if (s >= FIN - .03) { s = 1.2; va(s); } else t0 = s; if (!main || !petit) montrePlan(main ? Math.min(s, fin - .01) : s, !main); } if (!main && held && !v.paused) v.pause(); requestAnimationFrame(bat); };
-  oTable = new IntersectionObserver(([e]) => { if (e.isIntersecting === vu) return; vu = e.isIntersecting; if (vu) { if (!v.src) v.src = v.dataset.src; montrePlan(t0); if (!main) lache(); requestAnimationFrame(bat); } else { v.pause(); if (petit) main = false; } }, {threshold: .25});
+  oTable = new IntersectionObserver(([e]) => { if (e.isIntersecting === vu) return; vu = e.isIntersecting; if (vu) { if (!v.src) v.src = v.dataset.src; montrePlan(t0); if (!main) lache(); requestAnimationFrame(bat); } else { if (petit) main = false; clearTimeout(repos); joue(grand); if (!seul()) v.pause(); } }, {threshold: .25});
   oTable.observe(T); montrePlan(t0);
+}
+
+/* the strip of a drawing: the line follows the film, a click moves both */
+function friser() {
+  tous('.frise').forEach(R => {
+    const v = R.closest('.piece').querySelector('.vid video'), B = [...R.querySelectorAll('button')], S = B.map(b => +b.dataset.s), b = R.querySelector('b'); let k = -1;
+    R.addEventListener('click', e => { const s = e.target.dataset.s; if (!s) return; if (!v.src) v.src = v.dataset.src; const pose = () => { v.currentTime = +s + .02; v.classList.add('vit'); }; v.readyState ? pose() : v.addEventListener('loadedmetadata', pose, {once: true}); if (!calm) { held = false; etat(); } });
+    const bat = () => { if (!R.isConnected) return; requestAnimationFrame(bat); if (!v.src && k === 0) return; const s = v.currentTime; let i = S.length - 1; while (i && S[i] > s + .01) i--;
+      const c = B[i], q = (s - S[i]) / ((S[i + 1] ?? (v.duration || S[i] + 1)) - S[i]); b.style.transform = `translateX(${c.offsetLeft + c.offsetWidth * Math.min(1, q)}px)`;
+      if (i !== k) { B[k]?.removeAttribute('aria-current'); c.setAttribute('aria-current', 'true'); if (petit) R.scrollTo({left: c.offsetLeft - R.clientWidth / 2 + c.offsetWidth / 2, behavior: k < 0 || calm ? 'instant' : 'smooth'}); k = i; } };
+    bat();
+  });
 }
 
 /* sound, pause, full screen: one state for the whole page */
@@ -718,7 +783,7 @@ function aller(hash, garde) {
   /* what grows into what: the button into the CV, the CV back into its button, a film into its project */
   const el = du ? (p && vu($('.apercu.on'))) || vu($('.feuille')) : au ? $('.cvb') : !bas && (!vue || !v) ? film() : null, vers = () => au ? $('.feuille') : du ? (p && el.matches('.apercu') ? document.getElementById(id).querySelector('.vid') : $('.cvb')) : film();
   if (calm || garde || !document.startViewTransition) f();
-  else { if (el) el.style.viewTransitionName = 'vedette'; const tr = document.startViewTransition(() => { f(); if (el) vers().style.viewTransitionName = 'vedette'; }); tr.ready.catch(() => {}); /* a second click cuts the first transition short: normal */ tr.finished.finally(() => { const n = vers(); if (n) n.style.viewTransitionName = ''; }); }
+  else { if (el) el.style.viewTransitionName = 'vedette'; const tr = document.startViewTransition(() => { f(); if (el) { el.style.viewTransitionName = ''; vers().style.viewTransitionName = 'vedette'; } }); tr.ready.catch(() => {}); /* a second click cuts the first transition short: normal */ tr.finished.finally(() => { const n = vers(); if (n) n.style.viewTransitionName = ''; }); }
   const h = $('#main'); h.tabIndex = -1; h.focus({preventScroll: true});
 }
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const h = a.getAttribute('href'); h === '#ecrire' ? courrier() : aller(h); });
@@ -740,12 +805,12 @@ dlg.addEventListener('close', () => { $('#stage').innerHTML = ''; cur = null; et
 
 /* a word for me: it lands in my Discord, and falls back to plain email if the letterbox is down */
 const mot = $('#mot'), lettre = $('#mot form'), recu = $('#mot .recu'), rate = $('#mot .rate'), BOITE = 'https://tidiane-courrier.vercel.app/api/message';
-function courrier() { recu.hidden = true; lettre.hidden = false; rate.textContent = ''; mot.showModal(); lettre.message.focus(); }
+function courrier() { mot.classList.remove('parti'); recu.textContent = rate.textContent = ''; mot.showModal(); if (!petit) lettre.message.focus(); }
 lettre.addEventListener('submit', async e => {
   e.preventDefault(); const b = lettre.querySelector('.btn'), d = Object.fromEntries(new FormData(lettre)); b.disabled = true; b.textContent = t('envoi'); rate.textContent = '';
   const ok = await fetch(BOITE, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d), signal: AbortSignal.timeout(12000)}).then(r => r.ok, () => false);
   b.disabled = false; b.textContent = t('envoyer');
-  if (ok) { lettre.reset(); lettre.hidden = true; recu.textContent = t('recu'); recu.hidden = false; }
+  if (ok) { lettre.reset(); $('#mot .jour').textContent = new Date().toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', {day: '2-digit', month: '2-digit'}); mot.classList.add('parti'); recu.textContent = t('recu'); mot.scrollTop = 0; }
   else rate.append(t('rate'), Object.assign(document.createElement('a'), {textContent: t('parmail'), href: `mailto:ytidiane.sow@gmail.com?subject=${encodeURIComponent('Portfolio, ' + d.nom)}&body=${encodeURIComponent(d.message)}`}), '.');
 });
 mot.addEventListener('click', e => { if (e.target === mot || e.target.closest('.close')) mot.close(); });
