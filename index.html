@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tidiane Sow · Websites, apps and games</title>
-<meta name="description" content="Portfolio of Tidiane Sow, developer and AI integrator in Toulouse. Websites, apps, games and creative tools, each one shown on film.">
+<meta name="description" content="Portfolio of Tidiane Sow, developer and integrator in Toulouse. Websites, apps, games and creative tools, each one shown on film.">
 <meta property="og:title" content="Tidiane Sow · Websites, apps and games">
-<meta property="og:description" content="Developer and AI integrator in Toulouse. Each project is shown on film.">
+<meta property="og:description" content="Developer and integrator in Toulouse. Each project is shown on film.">
 <meta property="og:image" content="https://tidianetone.github.io/media/mechrogue.jpg">
 <meta name="theme-color" content="#1d0a1c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a5b'/%3E%3Cstop offset='.5' stop-color='%23e368a8'/%3E%3Cstop offset='1' stop-color='%239b5cf0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='24' height='24' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
@@ -564,8 +564,8 @@ const NEUF = {
     en:{type:'Image sorting and tagging', line:'A custom tool that describes, tags and files your images by style in one click.', note:'Filmed in the desktop app. “Try it” is the pocket version, which starts empty: add a photo to see it work.'},
     fr:{type:'Classement et tags d’images', line:'Un outil sur mesure qui décrit, tague et range tes images par style, en un clic.', note:'Filmé dans l’appli de bureau. « Tester » ouvre la version de poche, vide au départ : ajoute une photo pour la voir marcher.'}},
   kingchicken:{video:'media/kingchicken.mp4', poster:'media/kingchicken-v.jpg',
-    en:{type:'Restaurant website', line:'The website of a Toulouse fast-food.', body:'The opening films are AI-generated, and the scroll moves them forward frame by frame. Then you build your tacos and fill the cart.'},
-    fr:{type:'Site de restaurant', line:'Le site d’un fast-food toulousain.', body:'Les films d’ouverture sont générés par IA, et le défilement les fait avancer image par image. Ensuite, on compose son tacos et on remplit le panier.'}},
+    en:{type:'Restaurant website', line:'The website of a Toulouse fast-food.', body:'The opening films move forward frame by frame as you scroll. Then you build your tacos and fill the cart.'},
+    fr:{type:'Site de restaurant', line:'Le site d’un fast-food toulousain.', body:'Les films d’ouverture avancent image par image quand on fait défiler la page. Ensuite, on compose son tacos et on remplit le panier.'}},
   nailosaurus:{video:'media/nailosaurus.mp4'},
   crible:{ecran:{en:'media/crible-nuit-en.jpg',fr:'media/crible-nuit-fr.jpg'}, vposter:'media/crible-v2.jpg',
     en:{type:'Job offer aggregator', line:'Would your CV survive a pile of 200?', body:'Drop it in. CV Crible gathers offers from several job boards and ranks them against your profile. Then it reads your CV the way the other side does: through an ATS filter, then with the eye of a recruiter skimming 200 of them in a row. It shows what would get you skipped, and adapts the letter and the CV to the posting.', note:'“Try it” opens the app, with your own CV. The ATS and the recruiter are simulated by AI.'},
@@ -583,23 +583,23 @@ P.forEach(p => { if (p.video) p.poster = p.vposter = `media/affiche/${p.id}.jpg`
 
 const T = {
  en:{recruteur:'I’m a recruiter, I’m in a hurry', rTitre:'AI developer and integrator in Toulouse', rMot:'On site or remote. Here are four projects you can open right now.', ouvrir:'Open', tout:'See the whole site', contact:'Contact', carte:'Let’s bring your project to life', bonjour:'Hi Tidiane,',
-  intro:'I’m a developer and AI integrator in Toulouse. I build websites, apps and games, and wire AI into them where it helps.',suite:'Next',
+  intro:'I’m a developer and integrator in Toulouse. I build websites, apps and games.',suite:'Next',
   game:'Games',web:'Websites',app:'Apps',toy:'Creative tools',crea:'Creations',dessins:'Drawings',mod:'Modding',
   son:'Sound',vol:'Volume',stop:'Pause videos',go:'Play videos',plein:'Full screen',docs:'Docs (in French)', table:'Browse the edit, in seconds', survole:'Run your mouse over the timeline: every block is a shot. Click to play the film from there.', glisse:'Slide the timeline with your finger: every block is a shot.', plan:'Shot', ep:'Episode', gen:'Ending', anim:'Animated by', animflou:'Attributed to', objet:'Go to object',live:'Try it',shots:'Screens',open:'Open in a new tab',workshop:'Steam Workshop',close:'Close',
   voir:'', cvnom:'Curriculum', nom:'Your name', mail:'Your email', message:'Your idea', envoyer:'Send', envoi:'Sending…', recu:'Your card is on its way. Thank you, I’ll reply by email.', rate:'It didn’t go through. Your message is still here: ', parmail:'send it by email instead',
   cv:'CV', cvmot:'Point at a project to see it move. Click to go there.', cvtouche:'Tap a project to go there.', pdf:'Download the PDF', pdfcv:'Download my CV', yt:'YouTube',
   about:'Game design, web design, illustration, editing, and a drive to follow my curiosity: I draw on all of it to orchestrate projects around a clear vision.',
-  outils:'What these projects run on',end:'Got a project in mind?',foot:'Available remote. Duel the Myst and Entropie reuse Duelyst’s art as fan projects.',
-  tools:[['AI pipelines','faster-whisper, Demucs, NLLB-200, PyTorch, Ollama, ffmpeg'],['LLM and agents','Claude API, DeepSeek API, Claude Code'],['Vision','MediaPipe, OpenCV, live webcam, OCR'],['Backend','Python, FastAPI, Node.js, Linux VPS'],['Frontend','JavaScript, three.js, offline PWA'],['Games and 3D','Godot 4, Blender scripted in Python, Photoshop, Clip Studio Paint']]},
+  outils:'tools and APIs behind these projects',end:'Got a project in mind?',foot:'Available remote. Duel the Myst and Entropie reuse Duelyst’s art as fan projects.',
+  tools:[['APIs','Claude, DeepSeek, Adzuna, Discord, Supabase, trace.moe, Géo, Higgsfield, Kie'],['AI agents','Claude Code, Codex'],['AI pipelines','faster-whisper, Demucs, NLLB-200, PyTorch, Ollama, librosa, ffmpeg'],['Vision','MediaPipe, OpenCV, Windows OCR'],['Backend and testing','Python, FastAPI, Node.js, Rust, Playwright, GitHub Actions, Vercel, Linux VPS'],['Frontend','HTML, CSS, JavaScript, three.js, WebGL, Web Audio, Tauri, Shopify'],['Games, 3D and image','Godot 4, Blender, Photoshop, Clip Studio Paint, Vegas'],['Modding','C#, Lua, Harmony, BepInEx, UE4SS, Ghidra, UnityPy']]},
  fr:{recruteur:'Je suis recruteur, je suis pressé', rTitre:'Développeur et intégrateur IA à Toulouse', rMot:'Sur place ou en télétravail. Voici quatre projets à ouvrir tout de suite.', ouvrir:'Ouvrir', tout:'Voir tout le site', contact:'Me contacter', carte:'Concrétisons ensemble votre projet', bonjour:'Bonjour Tidiane,',
-  intro:'Je suis développeur et intégrateur IA à Toulouse. Je fais des sites, des applis et des jeux, et j’y branche de l’IA là où elle sert.',suite:'Ensuite',
+  intro:'Je suis développeur et intégrateur à Toulouse. Je fais des sites, des applis et des jeux.',suite:'Ensuite',
   game:'Jeux',web:'Sites web',app:'Applis',toy:'Outils créatifs',crea:'Créations',dessins:'Dessins',mod:'Modding',
   son:'Son',vol:'Volume',stop:'Mettre les vidéos en pause',go:'Relancer les vidéos',plein:'Plein écran',live:'Tester',shots:'Écrans',open:'Ouvrir dans un onglet',workshop:'Workshop Steam',close:'Fermer',
   voir:'Voir mon', cvnom:'CV', nom:'Votre nom', mail:'Votre e‑mail', message:'Votre idée', envoyer:'Envoyer', envoi:'Envoi…', recu:'Votre carte est partie. Merci, je vous réponds par e‑mail.', rate:'Le message n’est pas parti, mais il est toujours là : ', parmail:'l’envoyer par e‑mail',
   cv:'CV', cvmot:'Survole un projet pour le voir bouger. Clique pour y aller.', cvtouche:'Touche un projet pour y aller.', pdf:'Télécharger le PDF', pdfcv:'Télécharger mon CV', yt:'YouTube', docs:'Documentation', table:'Parcourir le montage, en secondes', survole:'Passe ta souris sur la table : chaque bloc est un plan. Clique pour lancer le film à cet endroit.', glisse:'Fais glisser la table du doigt : chaque bloc est un plan.', plan:'Plan', ep:'Épisode', gen:'Générique de fin', anim:'Animé par', animflou:'Attribué à', objet:'Aller à l’objet',
   about:'Le game design, le web design, l’illustration, le montage et l’envie de poursuivre ma curiosité : je m’en sers pour orchestrer des projets autour d’une vision définie.',
-  outils:'Ce qui fait tourner ces projets',end:'Un projet en tête ?',foot:'Disponible en télétravail. Duel the Myst et Entropie reprennent les illustrations de Duelyst, en projets de fan.',
-  tools:[['Pipelines IA','faster-whisper, Demucs, NLLB-200, PyTorch, Ollama, ffmpeg'],['LLM et agents','API Claude, API DeepSeek, Claude Code'],['Vision','MediaPipe, OpenCV, webcam en direct, OCR'],['Backend','Python, FastAPI, Node.js, VPS Linux'],['Frontend','JavaScript, three.js, PWA hors ligne'],['Jeu et 3D','Godot 4, Blender scripté en Python, Photoshop, Clip Studio Paint']]}
+  outils:'outils et API derrière ces projets',end:'Un projet en tête ?',foot:'Disponible en télétravail. Duel the Myst et Entropie reprennent les illustrations de Duelyst, en projets de fan.',
+  tools:[['API','Claude, DeepSeek, Adzuna, Discord, Supabase, trace.moe, Géo, Higgsfield, Kie'],['Agents IA','Claude Code, Codex'],['Pipelines IA','faster-whisper, Demucs, NLLB-200, PyTorch, Ollama, librosa, ffmpeg'],['Vision','MediaPipe, OpenCV, OCR Windows'],['Backend et tests','Python, FastAPI, Node.js, Rust, Playwright, GitHub Actions, Vercel, VPS Linux'],['Frontend','HTML, CSS, JavaScript, three.js, WebGL, Web Audio, Tauri, Shopify'],['Jeu, 3D et image','Godot 4, Blender, Photoshop, Clip Studio Paint, Vegas'],['Modding','C#, Lua, Harmony, BepInEx, UE4SS, Ghidra, UnityPy']]}
 };
 
 const $ = s => document.querySelector(s), tous = s => [...document.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -629,7 +629,7 @@ const fin = () => `<div class="end"><h2 class="wide">${t('end')}</h2><div class=
 const liens = c => de(c).filter((p, i, l) => p.title || l.findIndex(q => !q.title) === i).map(p => `<a href="#${p.id}">${p.title || t('dessins')}</a>`).join('');
 const accueil = () => `<section class="accueil"><div class="fond">${CATS.map(c => `<video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-c="${c}" poster="media/accueil/${c}.jpg" data-src="media/accueil/${c}${petit ? '-m' : ''}.mp4"></video>`).join('')}</div>
   <h1>${t('intro')}</h1><a class="presse" href="#recruteur"><span class="btn">${t('recruteur')}</span></a><ul class="rayons">${CATS.map(c => `<li data-c="${c}"><a class="rayon wide" href="#${c}">${t(c)}</a><p>${liens(c)}</p></li>`).join('')}</ul><button class="rond stop" type="button"></button></section>
-  <section class="about" id="contact"><h2 class="wide">${t('about')}</h2><h3>${t('outils')}</h3><dl>${t('tools').map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${fin()}</section>`;
+  <section class="about" id="contact"><h2 class="wide">${t('about')}</h2><h3>${t('tools').flatMap(x => x[1].split(', ')).length} ${t('outils')}</h3><dl>${t('tools').map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${fin()}</section>`;
 function categorie(c) {
   const n = CATS[(CATS.indexOf(c) + 1) % CATS.length];
   return de(c).map(piece).join('') + `<a class="suite" href="#${n}"><span>${t('suite')}</span><strong class="wide">${t(n)}</strong></a><section id="contact">${fin()}</section>`;
